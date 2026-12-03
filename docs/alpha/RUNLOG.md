@@ -4919,3 +4919,14 @@ self-eliminations) both skew these numbers.
   10-14/10-15. No HUMAN_QUEUE item DONE; D-7 still "no", so M1 stays parked.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 + "Update branch"), H-04 (`human-approved` on #8), or D-7 → yes.
+
+## 2026-12-04 — builder run (producer)
+- **Main:** 1d51ec3 (run log #219). CI green on the merged PR. npm install, determinism 6 (44 s), rules (0 s), spawns (1 s) — all pass.
+- **Pages:** the "Deploy to GitHub Pages" run for 1d51ec3 failed in `actions/deploy-pages` with "Fetching artifact metadata
+  failed … No artifacts named github-pages" — a GitHub artifact-API error, not a code or gate failure. The next merge to
+  main redeploys Pages; if that one fails too, it goes to Ganesh.
+- **Backlog:** unchanged. M0 open: M0-06 (blocked, PR #8 `hold`, waits on H-04), M0-09 (depends on M0-06),
+  QA-1 (P0, PR #16 `hold`, waits on H-05). PRs #8/#16 re-checked via REST: still open with `hold`, last activity
+  10-14/10-15. No HUMAN_QUEUE item DONE; D-7 still "no", so M1 stays parked.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16 + "Update branch"), H-04 (`human-approved` on #8), or D-7 → yes.
