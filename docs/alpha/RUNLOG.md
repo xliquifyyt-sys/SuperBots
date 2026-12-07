@@ -5294,6 +5294,74 @@ self-eliminations) both skew these numbers.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 + "Update branch"), H-04 (`human-approved` on #8), or D-7 → yes.
 
+## 2026-12-08 (night) — nightly QA (qa)
+- **Main:** e9e5936 (run log 2026-12-07c, #235). Since the 12-07 nightly only run-log commits (#233–#235); no `src/`,
+  `server/`, `test/` or `scripts/ci/` change, so every seeded suite matches last night. Chromium 1243
+  (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`).
+- **Suites (2 cores, three lanes in parallel, so wall times include contention):**
+
+| Suite | Result | Wall |
+|---|---|---|
+| determinism 12 | pass | 299 s |
+| rules | pass | 1 s |
+| spawns | pass | 0 s |
+| stress 250 | pass (0 errors, 0 no-winner, 0 sudden death, avg 10.5 turns) | 2005 s |
+| bughunt 5 | pass — NO ISSUES FOUND (50 eight-bot matches) | 451 s |
+| features | pass (90 matches, no specials, power-ups or events missing) | 916 s |
+| headless 60 | pass (0 errors, 4 draws) | 351 s |
+| balance 4 | pass (report) | 583 s |
+| online | pass | 51 s |
+| online-browser | pass | 133 s |
+| online-maps | pass | 6 s |
+| online-settings-layout | pass | 14 s |
+| browser (static :8123) | pass, no page errors | 66 s |
+| mapid | pass | 2 s |
+| online-8p (not in CI) | pass — 8-bot Nimbus, 17 turns, all 4 clients digest-identical | 64 s |
+| net-parity (not in CI) | **FAIL** — 14/30 matches desync (known P0 QA-1; fix on held PR #16) | 83 s |
+| lobby-maplist / callout-fit / label-tag-overlap / nameplate-edge / callout-nameplate / label-stack (not in CI) | **FAIL**, unchanged (QA-12, 19, 21, 22, 26, 29) | 2–4 s each |
+| screen-overflow / fx-occlusion (not in CI) | **FAIL**, unchanged (QA-30, QA-20) | 6 / 3 s |
+| help-text / buff-duration / overheal-decay / sd-mines / gale-powerup / repair-overheal / magmaw-lava / powerup-desc / static-field-linger (not in CI) | **FAIL**, unchanged (QA-35…45) | 0–1 s each |
+| turn-count / aim-readout-overlap / plan-bar-fit / playback-framing / preview-fidelity (not in CI) | **FAIL**, unchanged (QA-8, 31, 32, 34, 46) | 4–48 s |
+| dead-killer-credit (not in CI) | **FAIL**, unchanged — 15 named KOs missing (QA-47) | 160 s |
+| wrap-bounds 10 (not in CI) | **FAIL**, unchanged — Temple Crossing seed 787, Magmaw at x=-0.323 (QA-50) | 199 s |
+| terrain-embed / rematch-record / rotate-midmatch / quit-requeue / playback-speed / pause-freeze (not in CI) | pass | 166 / 147 / 48 / 43 / 68 / 25 s |
+| team-win-credit (report) | 18 of 23 team wins leave out 34 dead teammates (QA-28, unchanged) | 132 s |
+| ringout-credit (report) | 124/256 = 48.4% of winners show 0 KOs (QA-27, unchanged) | 312 s |
+| teams-wipe 1 (report) | 1 same-turn wipe in 30, shared across opposing teams (QA-49, unchanged) | 144 s |
+| ai-selfkill 1 (report) | 58/280 undamaged self-eliminations (20.7%, unchanged) — QA-3 | 246 s |
+| overkill-stats 1 / hp-bounds 1 (not in CI) | pass | 73 / 77 s |
+
+  No perf, swarm or ai-usage tests exist in `test/` yet. Every CI gate run tonight is green on main.
+- **1v1 balance (`node test/balance.mjs 4`, 224 duels, avg 7.5 turns):** identical to 12-07 (same code, same seeds).
+
+| Bot | Win % | Avg dmg |
+|---|---|---|
+| bulwark | 59% | 96 |
+| magmaw | 43% | 68 |
+| volt | 55% | 115 |
+| warden | 61% | 96 |
+| skyla | 14% | 53 |
+| phantom | 16% | 36 |
+| ricochet | 54% | 90 |
+| gravitas | 50% | 68 |
+
+  Warden 61% just above the band; Skyla 14% and Phantom 16% far below (headless 60 FFA: Skyla 0/35 wins, Phantom 6/39).
+- **UI playthroughs** (`QA_SET=2 node test/qa-playthrough.mjs`, 221 s; four screenshots kept as JPEG plus `report.json` in
+  `docs/alpha/qa/2026-12-08/`): Magmaw v Ricochet on Magma Works 1280x720 (DEFEAT, Nova T8), Phantom v Warden+Volt on
+  Glacier Fortress 390x844 (DEFEAT, Nova T7), Gravitas v Skyla on Cloud Steps 1280x720 (SHARED WIN, mutual KO T7),
+  Bulwark in a 4p Teams game on Nimbus Reach 390x844 (DEFEAT, Orange team T6), Volt v four on Skyline Grid 1280x720
+  (DEFEAT, Nova T8). All five reached results with no page errors and no non-finite or off-map bots. **No new bugs.**
+  Repeats only: QA-5 (turn label wraps, 2/2 portrait matches) and QA-6 (no opponent on screen while planning) in
+  `m2-glacierfort-390x844-plan-T5.jpg`; QA-15 (portrait playback frames Nimbus so wide the bots are tiny, You's nameplate
+  cut at the left edge) in `m4-nimbus-390x844-resolve-T2.jpg`; QA-4 (results Player/Died columns off-screen at 390x844,
+  2/2) in `m4-nimbus-390x844-result.jpg`; QA-21 ("Shockwire" callout on Mira's nameplate) in
+  `m5-skylinegrid-1280x720-resolve-T2.jpg`, and "Repair Kit" over You on Magma Works; QA-8 (every result says one turn
+  more than the last death turn); QA-27 (Magma Works/Skyline Grid winners with 0 KOs); QA-3 (Volt on Glacier Fortress and
+  Phantom on Nimbus eliminated with 0 damage taken).
+- **Filed:** nothing new. **Tests added:** none.
+- **P0 still open on main:** QA-1 online desync (net-parity 14/30), unchanged; waiting on Ganesh's call on PR #16 (H-05).
+  No CI gate is red on main and no new crash or desync was found.
+
 ## 2026-12-08 — builder run (producer)
 - **Main:** e9e5936 (run log #235). npm install, determinism 6 (30 s), rules, spawns — all pass.
 - **Backlog:** unchanged. M0 open: M0-06 (blocked, PR #8 `hold`, waits on H-04), M0-09 (depends on M0-06),
