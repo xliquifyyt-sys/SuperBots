@@ -5581,3 +5581,71 @@ self-eliminations) both skew these numbers.
   since 10-14/10-15. No HUMAN_QUEUE item DONE; D-7 still "no", so M1 stays parked.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 + "Update branch"), H-04 (`human-approved` on #8), or D-7 → yes.
+
+## 2026-12-11 (night) — nightly QA (qa)
+- **Main:** 7d13840 (run log 2026-12-11, #248). Since the 12-10 nightly only run-log commits (#245–#248); no `src/`,
+  `server/`, `test/` or `scripts/ci/` change, so every seeded suite matches last night. Chromium 1243
+  (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`).
+- **Suites (2 cores, three lanes in parallel, so wall times include contention):**
+
+| Suite | Result | Wall |
+|---|---|---|
+| determinism 12 | pass | 244 s |
+| rules | pass | 2 s |
+| spawns | pass | 0 s |
+| stress 250 | pass (0 errors, 0 no-winner, 0 sudden death, avg 10.5 turns) | 1277 s |
+| bughunt 5 | pass — NO ISSUES FOUND (50 eight-bot matches) | 380 s |
+| features | pass (0 errors; no specials, power-ups or events missing) | 668 s |
+| headless 60 | pass (0 errors) | 243 s |
+| balance 4 | pass (report) | 248 s |
+| balance-gate 2 | pass | 163 s |
+| online | pass | 50 s |
+| online-browser | pass | 115 s |
+| online-maps | pass | 4 s |
+| online-settings-layout | pass | 8 s |
+| browser (static :8123) | pass, no page errors | 51 s |
+| mapid | pass | 1 s |
+| online-8p (not in CI) | pass tonight — 8-bot Nimbus, 7 turns, all 4 clients digest-identical (random server seed; failed 12-09 and 12-10, so QA-1 is not fixed) | 21 s |
+| net-parity (not in CI) | **FAIL** — 14/30 matches desync, same as last night (known P0 QA-1; fix on held PR #16) | 38 s |
+| lobby-maplist / callout-fit / label-tag-overlap / nameplate-edge / callout-nameplate / label-stack (not in CI) | **FAIL**, unchanged (QA-12, 19, 21, 22, 26, 29) | 2–3 s each |
+| screen-overflow / fx-occlusion (not in CI) | **FAIL**, unchanged (QA-30, QA-20) | 6 / 2 s |
+| help-text / buff-duration / overheal-decay / sd-mines / gale-powerup / repair-overheal / magmaw-lava / powerup-desc / static-field-linger (not in CI) | **FAIL**, unchanged (QA-35…45) | 0–1 s each |
+| turn-count / aim-readout-overlap / plan-bar-fit / playback-framing / preview-fidelity (not in CI) | **FAIL**, unchanged (QA-8, 31, 32, 34, 46) | 3–33 s |
+| dead-killer-credit (not in CI) | **FAIL**, unchanged — 15 named KOs missing (QA-47) | 122 s |
+| wrap-bounds 10 (not in CI) | **FAIL**, unchanged — Temple Crossing seed 787, Magmaw at x=-0.323 (QA-50) | 156 s |
+| terrain-embed / rematch-record / rotate-midmatch / quit-requeue / playback-speed / pause-freeze (not in CI) | pass | 141 / 130 / 46 / 38 / 64 / 22 s |
+| team-win-credit (report) | 18 of 23 team wins leave out 34 dead teammates (QA-28, unchanged) | 109 s |
+| ringout-credit (report) | 124/256 = 48.4% of winners show 0 KOs (QA-27, unchanged) | 291 s |
+| teams-wipe 1 (report) | 1 same-turn wipe in 30, shared across opposing teams (QA-49, unchanged) | 136 s |
+| ai-selfkill 1 (report) | 58/280 undamaged self-eliminations (20.7%, unchanged) — QA-3 | 267 s |
+| overkill-stats 1 / hp-bounds 1 (not in CI) | pass | 67 / 59 s |
+
+  No perf, swarm or ai-usage tests exist in `test/` yet. Every CI gate run tonight is green on main.
+- **1v1 balance (`node test/balance.mjs 4`, 224 duels, avg 7.5 turns):** identical to 12-10 (same code, same seeds).
+
+| Bot | Win % | Avg dmg |
+|---|---|---|
+| bulwark | 59% | 96 |
+| magmaw | 43% | 68 |
+| volt | 55% | 115 |
+| warden | 61% | 96 |
+| skyla | 14% | 53 |
+| phantom | 16% | 36 |
+| ricochet | 54% | 90 |
+| gravitas | 50% | 68 |
+
+  Warden 61% just above the band; Skyla 14% and Phantom 16% far below (headless 60 FFA: Skyla 0/35 wins, Phantom 6/39).
+- **UI playthroughs** (set 1, `node test/qa-playthrough.mjs`, 323 s; four screenshots kept as JPEG plus `report.json` in
+  `docs/alpha/qa/2026-12-11/`): Volt v Magmaw on Ember Pit 390x844 (DEFEAT, Nova T13), Bulwark v Phantom+Skyla on Frozen
+  Keel 1280x720 (VICTORY T11), Ricochet v Gravitas on Canopy Ruins 390x844 (DEFEAT, Nova T14), Warden in a 6p Teams game on
+  Temple Crossing 1280x720 (DEFEAT, Orange team T8), Skyla v three on Neon Alley 390x844 (DEFEAT, Kilo T9). All five reached
+  results with no page errors and no non-finite or off-map bots. **No new bugs.** Repeats only: QA-5 (turn label wraps,
+  3/3 portrait matches) in `m5-neonalley-390x844-plan-T5.jpg`; QA-4 (results Player/Died columns off-screen at 390x844,
+  3/3); QA-15 (portrait playback frames Ember Pit so the level sits in the bottom fifth) in
+  `m1-emberpit-390x844-resolve-T6.jpg`; QA-13 ("You (you)") in `m4-templecrossing-1280x720-plan-T5.jpg`; QA-23
+  (see-through results table) and QA-27 (Temple Crossing: 4 deaths, 1 KO credited; Volt dealt 120 for 0 KOs) in
+  `m4-templecrossing-1280x720-result.jpg`; QA-3 (Frozen Keel's Nova/Phantom dies T4 with 0 dealt, Temple Crossing's
+  Juno/Magmaw dies T2 having taken 15); QA-8 (every result says one turn more than the last death turn).
+- **Filed:** nothing new. **Tests added:** none.
+- **P0 still open on main:** QA-1 online desync (net-parity 14/30), unchanged; waiting on Ganesh's call on PR #16 (H-05).
+  No CI gate is red on main and no new crash or desync was found.
