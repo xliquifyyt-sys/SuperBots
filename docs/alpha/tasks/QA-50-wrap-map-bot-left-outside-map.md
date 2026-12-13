@@ -42,3 +42,8 @@ Touches `src/core/sim.js` (sim): determinism 6 must pass; net-parity results sho
 
 ## Log
 - 2026-12-01 (qa): filed from the nightly run; headless repro added as `test/wrap-bounds.mjs`.
+- 2026-12-14 (qa): seen again on the **right** edge. Nightly set-1 playthrough, match 4 (Warden in a 6p Teams game on
+  Temple Crossing, 1280x720, UI seed random): `T2: bot You alive outside map x=46.543` (width 46), Warden sitting on
+  the right ledge by the seam (`docs/alpha/qa/2026-12-14/m4-templecrossing-1280x720-resolve-T2.jpg`). A 150-seed
+  headless scan of the same six bots on Temple Crossing found no x > width case, so there is no seeded right-edge
+  repro yet; the fix should still bound both sides (`wrap-bounds.mjs` already checks `x <= width`).

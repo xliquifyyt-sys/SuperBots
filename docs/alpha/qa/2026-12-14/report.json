@@ -1,0 +1,80 @@
+[
+  {
+    "tag": "m1-emberpit-390x844",
+    "turns": 11,
+    "secs": 82,
+    "state": null,
+    "result": "DEFEAT\n\nNova · Ember Pit · 13 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tVolt\t0\t0\t90\t0\t4\t12\nNova\tMagmaw\t100\t50\t40\t0\t0\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T2: turn-label wraps (TURN 3 / 20)",
+      "T3: turn-label wraps (TURN 4 / 20)",
+      "T4: turn-label wraps (TURN 5 / 20)",
+      "T5: turn-label wraps (TURN 6 / 20)",
+      "T6: turn-label wraps (TURN 7 / 20)",
+      "T7: turn-label wraps (TURN 8 / 20)",
+      "T8: turn-label wraps (TURN 9 / 20)",
+      "T9: turn-label wraps (TURN 10 / 20)",
+      "T10: turn-label wraps (TURN 11 / 20)",
+      "T11: turn-label wraps (TURN 12 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | 12 | Nova | —"
+    ]
+  },
+  {
+    "tag": "m2-frozenkeel-1280x720",
+    "turns": 8,
+    "secs": 52,
+    "state": null,
+    "result": "DEFEAT\n\nJuno · Frozen Keel · 9 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tBulwark\t0\t50\t0\t0\t2\t7\nNova\tPhantom\t0\t24\t70\t0\t3\t8\nJuno\tSkyla\t56\t45\t74\t0\t5\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  },
+  {
+    "tag": "m3-canopyruins-390x844",
+    "turns": 7,
+    "secs": 38,
+    "state": null,
+    "result": "DEFEAT\n\nNova · Canopy Ruins · 8 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tRicochet\t0\t0\t120\t0\t3\t7\nNova\tGravitas\t130\t100\t0\t1\t3\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T2: turn-label wraps (TURN 2 / 20)",
+      "T3: turn-label wraps (TURN 3 / 20)",
+      "T4: turn-label wraps (TURN 4 / 20)",
+      "T5: turn-label wraps (TURN 5 / 20)",
+      "T6: turn-label wraps (TURN 6 / 20)",
+      "T7: turn-label wraps (TURN 7 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | 7 | Nova | —"
+    ]
+  },
+  {
+    "tag": "m4-templecrossing-1280x720",
+    "turns": 13,
+    "secs": 80,
+    "state": null,
+    "result": "DEFEAT\n\nOrange team · Temple Crossing · 14 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tWarden\t0\t75\t149\t0\t1\t13\nNova\tVolt\t105\t173\t25\t1\t5\t—\nJuno\tMagmaw\t0\t25\t0\t0\t1\t2\nKilo\tSkyla\t0\t0\t133\t0\t2\t3\nMira\tPhantom\t0\t0\t40\t0\t1\t3\nOzzy\tGravitas\t0\t0\t140\t0\t1\t3\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T2: bot You alive outside map x=46.5433013099414"
+    ]
+  },
+  {
+    "tag": "m5-neonalley-390x844",
+    "turns": 7,
+    "secs": 42,
+    "state": null,
+    "result": "DEFEAT\n\nJuno · Neon Alley · 9 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tSkyla\t0\t0\t150\t0\t1\t7\nNova\tRicochet\t0\t36\t55\t0\t1\t1\nJuno\tBulwark\t80\t205\t60\t2\t3\t—\nKilo\tWarden\t0\t90\t142\t0\t4\t8\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T2: turn-label wraps (TURN 2 / 20)",
+      "T3: turn-label wraps (TURN 3 / 20)",
+      "T4: turn-label wraps (TURN 4 / 20)",
+      "T5: turn-label wraps (TURN 5 / 20)",
+      "T6: turn-label wraps (TURN 6 / 20)",
+      "T7: turn-label wraps (TURN 7 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | 7 | Nova | 1"
+    ]
+  }
+]
