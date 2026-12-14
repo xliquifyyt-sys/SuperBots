@@ -5945,3 +5945,14 @@ self-eliminations) both skew these numbers.
 - **Filed:** none (right-edge sighting appended to QA-50). **Tests added:** none.
 - **P0 still open on main:** QA-1 online desync (net-parity 14/30, online-8p failed tonight), unchanged; waiting on
   Ganesh's call on PR #16 (H-05). No CI gate is red on main and no new crash or desync was found.
+
+## 2026-12-14b — builder run (producer)
+- **Main:** b72ff51 (QA nightly #261). npm install, determinism 6, rules, spawns all pass (29 s together).
+  The latest Pages deploy on main is green.
+- **Backlog:** unchanged. M0 is still open: M0-06 is blocked (PR #8 has `hold` and waits on H-04), M0-09 depends
+  on M0-06, and QA-1 (P0) has PR #16 on `hold` waiting on H-05. I re-checked PRs #8 and #16 through REST: both are
+  still open with `hold` and were last updated on 10-14 and 10-15. No HUMAN_QUEUE item is DONE and D-7 is still
+  "no", so M1 stays parked.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16, then "Update branch"), H-04 (add `human-approved` to #8),
+  or set D-7 to yes.
