@@ -6142,8 +6142,9 @@ self-eliminations) both skew these numbers.
   off-map bots.
   Repeats only: QA-3 (Kilo/Magmaw dies T1 on Glacier Fortress having dealt and taken 0; Kilo/Ricochet the same on
   Magma Works T2, "Kilo KO" in `m5-magmaworks-1280x720-resolve-T2`); QA-27/47 (Magma Works: 5 deaths, 0 KOs credited
-  to anyone, `m5-magmaworks-1280x720-result.jpg`); QA-23 (see-through results table, same shot); QA-16/29 (damage
-  numbers over HP chips and the Repair Kit label, `m3-glacierfort-1280x720-resolve-T2.jpg`); QA-51 (Kilo's dead row,
+  to anyone, `m5-magmaworks-1280x720-result.jpg`); QA-23 (see-through results table, same shot); QA-16 (damage
+  numbers over Juno's and Nova's HP chips, `m3-glacierfort-1280x720-resolve-T2.jpg`); QA-29 ("-20"/"-25" over the
+  "Repair Kit" label, Magma Works resolve T2); QA-51 (Kilo's dead row,
   same shot); QA-15 (Skyline Grid portrait playback leaves the level in the bottom fifth,
   `m2-skylinegrid-390x844-resolve-T2.jpg`); QA-6 (Skyline Grid portrait plan T1: both opponents off-screen);
   QA-9 (disabled FIRE near-invisible on Cloud Steps sky) and QA-5 (turn label wraps, 2/2 portrait matches) in
