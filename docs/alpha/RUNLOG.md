@@ -6049,3 +6049,16 @@ self-eliminations) both skew these numbers.
 - **Filed:** none. **Tests added:** none.
 - **P0 still open on main:** QA-1 online desync (net-parity 14/30), unchanged; waiting on Ganesh's call on PR #16
   (H-05). No CI gate is red on main and no new crash or desync was found.
+
+## 2026-12-15b — builder run (producer)
+- **Main:** 959d0bd (QA nightly #265). npm install, determinism 6, rules, spawns all pass (33 s together).
+  The Pages deploy for 959d0bd failed again in `actions/deploy-pages` ("Fetching artifact metadata failed" /
+  "No artifacts named github-pages") after build and upload succeeded — the same GitHub-side fault as 73c7998;
+  the previous run log's merge (7906ea1) deployed fine, so this run log's merge should redeploy.
+- **Backlog:** unchanged. M0 is still open: M0-06 is blocked (PR #8 has `hold` and waits on H-04), M0-09 depends
+  on M0-06, and QA-1 (P0) has PR #16 on `hold` waiting on H-05. Re-checked PRs #8 and #16 through REST: both still
+  open with `hold`, last updated 10-14 and 10-15, no new comments. No HUMAN_QUEUE item is DONE and D-7 is still
+  "no", so M1 stays parked.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16, then "Update branch"), H-04 (add `human-approved` to #8),
+  or set D-7 to yes.
