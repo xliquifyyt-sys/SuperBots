@@ -6072,3 +6072,14 @@ self-eliminations) both skew these numbers.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16, then "Update branch"), H-04 (add `human-approved` to #8),
   or set D-7 to yes.
+
+## 2026-12-16 — builder run (producer)
+- **Main:** fd436e9 (run log #267). npm install, determinism 6, rules, spawns all pass (31 s together). The Pages
+  deploy for fd436e9 failed again in `actions/deploy-pages` ("No artifacts named github-pages") — the same
+  intermittent GitHub-side fault as 959d0bd; 5065289 deployed fine, so this run log's merge should redeploy.
+- **Backlog:** unchanged. M0 still open: M0-06 blocked (PR #8 `hold`, waits on H-04), M0-09 depends on M0-06,
+  QA-1 (P0) has PR #16 on `hold` waiting on H-05. Re-checked #8 and #16 through REST: open, `hold`, no new comments
+  since 10-14 / 10-15. HUMAN_QUEUE unchanged since 12-03; no item DONE and D-7 still "no", so M1 stays parked.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16, then "Update branch"), H-04 (add `human-approved` to #8),
+  or set D-7 to yes.
