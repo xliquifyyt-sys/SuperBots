@@ -6172,3 +6172,13 @@ self-eliminations) both skew these numbers.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16, then "Update branch"), H-04 (add `human-approved` to #8),
   or set D-7 to yes.
+
+## 2026-12-17 — builder run (producer)
+- **Main:** 1ed2f2b (run log #271). npm install, determinism 6 (46 s), rules, spawns, features (470 s), online (50 s)
+  all pass locally.
+- **Backlog:** unchanged. M0 still open: M0-06 blocked (PR #8 `hold`, waits on H-04), M0-09 depends on M0-06,
+  QA-1 (P0) has PR #16 on `hold` waiting on H-05. Re-checked #8 and #16 through REST: open, `hold`, no activity
+  since 2026-10-15. HUMAN_QUEUE unchanged; no item DONE and D-7 still "no", so M1 stays parked.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16, then "Update branch"), H-04 (add `human-approved` to #8),
+  or set D-7 to yes.
