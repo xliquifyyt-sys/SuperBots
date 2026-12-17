@@ -112,3 +112,7 @@ other `w.<method>()` call that draws from `w.rng` or writes to the world.
   Fix still on held PR #16 (H-05).
 - 2026-11-11 nightly QA (main b76427e, no `src/`/`server/` change): unchanged. `node test/net-parity.mjs` 14/30
   desynced (same Skyline Grid seed 31900 after turn 3). `online-8p` passed. Fix still on held PR #16 (H-05).
+- 2026-12-18 nightly QA (main 26ed5d5): still open. `node test/net-parity.mjs` 14/30 desynced (same seeds). `node
+  test/online-8p.mjs` (Nimbus, 13 turns) FAILED tonight after passing on 12-17: all 4 clients diverge from the server
+  digest from turn 4 (bot 6 dead on the clients, alive with 90 HP on the server), while the 4 clients still agree
+  with each other. That fits the random server-AI roster this task predicts. The fix is still on held PR #16 (H-05).
