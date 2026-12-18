@@ -6359,3 +6359,17 @@ self-eliminations) both skew these numbers.
 - **P0 still open on main:** QA-1 online desync (net-parity 14/30; online-8p failed tonight on its random roster), the
   same root cause as before. It is waiting on Ganesh's call on PR #16 (H-05). No CI gate is red on main and there is
   no new crash or desync class.
+
+## 2026-12-18b — builder run (producer)
+- **Main:** 82902d3 (QA nightly #277). npm install, determinism 6 (36 s), rules, spawns, online (49 s) pass locally.
+- **Backlog:** no startable task. M0 still open: M0-06 blocked (PR #8 `hold`, H-04), M0-09 depends on M0-06, QA-1 (P0)
+  waits on PR #16 (`hold`, H-05). No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1 stays parked.
+- **Found and fixed:** PR #16 no longer merged cleanly (conflict in the QA-1 task log, from nightly QA notes), so the
+  H-05 steps would have failed. Merged main into the branch, kept both sides, pushed 5793bba; `hold` left on. PR #8 still
+  merges cleanly. Earlier run logs reported #16 as "open, hold" without checking whether it merged.
+- **Gates on 5793bba (all pass):** determinism 6 44 s, rules 1 s, spawns 0 s, headless 20 40 s, features 355 s, bughunt 2
+  77 s, balance-gate 2 83 s (lowest Magmaw 21%), online 50 s, online-browser 60 s, online-maps 3 s,
+  online-settings-layout 7 s, browser 48 s. Also net-parity 3 0/30 desynced (main 14/30), ai-purity 1 clean,
+  online-8p 3/3. No separate reviewer pass on the merge. Balance table is in the PR body.
+- **Tasks attempted:** none new. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.

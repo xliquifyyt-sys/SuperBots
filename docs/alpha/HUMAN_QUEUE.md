@@ -71,4 +71,7 @@ Agents write the exact specs as tasks M1-01 and M1-02 run; entries appear below.
   **Do:** read PR #16, then remove the `hold` label **and** click "Update branch" (or merge it yourself
   once CI is green). Removing the label alone does not re-run CI, so the automerge will not fire on
   its own. If you don't want the balance shift, comment on the PR and agents will split QA-1a out.
-
+- **Update 2026-12-18:** PR #16 had picked up a merge conflict with main (task log only), so "Update branch" would
+  have failed. It is fixed at 5793bba and every gate passes on the refreshed tree. Use the balance table at the top of the
+  PR body; it replaces the numbers above (main → PR: Skyla 14→19, Phantom 17→31, Magmaw 43→31, Warden 60→52).
+  **Do:** once CI on the PR is green, remove `hold` and press "Squash and merge". No "Update branch" is needed.
