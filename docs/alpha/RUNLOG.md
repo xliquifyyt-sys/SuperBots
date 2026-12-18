@@ -6383,3 +6383,13 @@ self-eliminations) both skew these numbers.
 - **PR #8:** mergeable; `guard` is red as expected until `human-approved` is added.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-19 — builder run (producer)
+- **Main:** d9d0071. Local, all pass: determinism 6 (31 s), rules 1 s, spawns 0 s, headless 20 (39 s), online (50 s). The
+  other gates were not re-run locally; CI was green on the last PR merged (#279).
+- **Backlog:** no startable task. M0-06 is blocked (PR #8 `hold`, H-04), M0-09 depends on it, QA-1 (P0) waits on PR #16
+  (`hold`, H-05). No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1 stays parked.
+- **PR #16:** still at 5793bba, all four CI gates green, `hold` on. **PR #8:** `guard` red as expected until
+  `human-approved` is added.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
