@@ -44,6 +44,14 @@ if (process.env.QA_SET === '5') MATCHES.splice(0, MATCHES.length,
   { vp: [768, 1024], me: 'skyla', ai: ['gravitas', 'magmaw'], map: 'magmaworks', mode: 'ffa' },
   { vp: [1024, 768], me: 'ricochet', ai: ['volt', 'warden', 'phantom'], map: 'nimbus', mode: 'teams' },
 );
+// QA_SET=6: bot/map/viewport pairings not covered by sets 1-3 (maps swap phone and desktop relative to those sets).
+if (process.env.QA_SET === '6') MATCHES.splice(0, MATCHES.length,
+  { vp: [1280, 720], me: 'volt', ai: ['warden', 'phantom'], map: 'emberpit', mode: 'ffa' },
+  { vp: [390, 844], me: 'warden', ai: ['ricochet'], map: 'frozenkeel', mode: 'ffa' },
+  { vp: [1280, 720], me: 'phantom', ai: ['skyla', 'bulwark', 'gravitas'], map: 'neonalley', mode: 'teams' },
+  { vp: [390, 844], me: 'skyla', ai: ['magmaw', 'volt'], map: 'magmaworks', mode: 'ffa' },
+  { vp: [1280, 720], me: 'bulwark', ai: ['ricochet', 'magmaw', 'gravitas'], map: 'nimbus', mode: 'ffa' },
+);
 let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
 const report = [];
