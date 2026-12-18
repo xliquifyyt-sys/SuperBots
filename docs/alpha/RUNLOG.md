@@ -6373,3 +6373,13 @@ self-eliminations) both skew these numbers.
   online-8p 3/3. No separate reviewer pass on the merge. Balance table is in the PR body.
 - **Tasks attempted:** none new. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-18c — builder run (producer)
+- **Main:** 1d518ae. Local, all pass: determinism 6 (33 s), rules 1 s, spawns 0 s, headless 20 (41 s), online (50 s). The
+  other gates were not re-run locally; CI was green on the last PR merged (#278).
+- **Backlog:** no startable task. M0-06 is blocked (PR #8 `hold`, H-04), M0-09 depends on it, QA-1 (P0) waits on PR #16
+  (`hold`, H-05). No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1 stays parked.
+- **PR #16:** CI on 5793bba finished green (guard, sim, balance, online) and GitHub reports it mergeable. Noted in H-05.
+- **PR #8:** mergeable; `guard` is red as expected until `human-approved` is added.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
