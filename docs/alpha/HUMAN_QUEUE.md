@@ -75,3 +75,4 @@ Agents write the exact specs as tasks M1-01 and M1-02 run; entries appear below.
   have failed. It is fixed at 5793bba and every gate passes on the refreshed tree. Use the balance table at the top of the
   PR body; it replaces the numbers above (main → PR: Skyla 14→19, Phantom 17→31, Magmaw 43→31, Warden 60→52).
   **Do:** once CI on the PR is green, remove `hold` and press "Squash and merge". No "Update branch" is needed.
+  CI on 5793bba finished green (all four gates) and GitHub reports it mergeable, checked 2026-12-18 evening: ready now.
