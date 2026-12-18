@@ -116,3 +116,5 @@ other `w.<method>()` call that draws from `w.rng` or writes to the world.
   test/online-8p.mjs` (Nimbus, 13 turns) FAILED tonight after passing on 12-17: all 4 clients diverge from the server
   digest from turn 4 (bot 6 dead on the clients, alive with 90 HP on the server), while the 4 clients still agree
   with each other. That fits the random server-AI roster this task predicts. The fix is still on held PR #16 (H-05).
+- 2026-12-19 nightly QA (main 6ec5f8b, no `src/`/`server/` change): still open. `node test/net-parity.mjs` 14/30
+  desynced. `online-8p` passed tonight on its random roster. The fix is still on held PR #16 (H-05).
