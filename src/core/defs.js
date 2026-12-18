@@ -95,7 +95,7 @@ export const BOTS = {
     id: 'volt', name: 'Volt', cls: 'Medium marksman', hp: 130, weight: 'medium', accuracy: 'high',
     color: '#ffe23a', shape: 'bolt', desc: 'The reliable marksman. Beams ignore walls.',
     passive: 'Missile speed +15%.',
-    s1: { id: 'chainArc', name: 'Chain Arc', cd: 3, desc: 'Instant beam that pierces terrain and bots: 40 damage, then arcs to one more bot nearby for 15.', dmg: 40, arcDmg: 15, arcRange: 6, beamHalfWidth: 0.15 },   // beam hits a bot whose body outline comes within beamHalfWidth of the line
+    s1: { id: 'chainArc', name: 'Chain Arc', cd: 3, desc: 'Instant beam that pierces terrain and bots: 40 damage, then arcs to one more bot nearby for 15.', dmg: 40, arcDmg: 15, arcRange: 6, beamHalfWidth: 0.15, aiTeammatePenalty: 40 },   // beam hits a bot whose body outline comes within beamHalfWidth of the line; aiTeammatePenalty: AI score cost per teammate on the beam when friendly fire is on (M0-16)
     s2: { id: 'staticField', name: 'Static Field', cd: 4, desc: 'Drops a wide field at impact: 30 damage, bots inside are Shocked (no specials for the next 2 turns).', dmg: 30, radius: 3, shockTurns: 3 },
   },
   warden: {
@@ -150,6 +150,20 @@ export const POWERUPS = {
   rally:     { id: 'rally',     name: 'Rally Beacon',   kind: 'buff',    color: '#ff9cf0', icon: '★', weight: 6,  turns: 2, teamsOnly: true, desc: 'You and all teammates gain +20 HP and +10% damage for 2 turns.' },
 };
 export const POWERUP_IDS = Object.keys(POWERUPS);
+
+// How the AI planner values a power-up from a candidate landing spot (M0-14). A landing within
+// pickupRange takes it this turn, so it scores in full on any turn it is still on the field. A
+// landing that only gets closer scores approachMul of the value per reachPerTurn units closed,
+// and only when the units still left can be covered in the turns the power-up has after this one
+// (turnsLeft - 1): an approach toward a power-up that will vanish first is worth nothing.
+export const AI_POWERUP = {
+  value: 22,            // any power-up taken this turn
+  repairValue: 34,      // Repair Kit when below repairHpFrac of max HP
+  repairHpFrac: 0.7,
+  pickupRange: 1.4,     // landing this close counts as a pickup this turn
+  reachPerTurn: 6,      // units a bot can expect to close toward a power-up per later turn
+  approachMul: 0.25,    // value fraction per reachPerTurn units closed this turn (capped at 1 x reachPerTurn)
+};
 
 // ---------- Host settings ----------
 export const SETTING_OPTIONS = {

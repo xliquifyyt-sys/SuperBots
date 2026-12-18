@@ -112,3 +112,71 @@ balance.mjs 8 (448 duels): skyla 13% before and 13% after. Phantom 20% before, 1
 - 2026-10-15 (producer, second run): merged origin/main and QA-1a (`agent/QA-1a-skyla-balance-floor`)
   into this branch. Skyla's AI no longer kills herself with Updraft rain, so `balance-gate 2` clears the
   floor (Skyla 29% on the combined tree). Status `done` once the reviewer and CI agree.
+- 2026-10-19 nightly QA (main deaafb4): still open. `node test/net-parity.mjs` 14/30 desynced (e.g. `DESYNC
+  skylinegrid seed 31900 after turn 3 (AI: skyla,phantom,ricochet,gravitas)`). `node test/online-8p.mjs` (Nimbus, real
+  server, 4 ws clients + 4 random server AI) FAILED tonight: all 4 clients diverge from the server digest from turn 5
+  (it passed last night, so it depends on the random AI roster, as this task predicts).
+- 2026-10-23 nightly QA (main 35e681b): still open. `node test/net-parity.mjs` 14/30 desynced (same seeds). `node
+  test/online-8p.mjs` (Nimbus) FAILED again: all 4 clients diverge from the server digest from turn 7 (bot 2 alive
+  with 15 HP on the clients, dead on the server); it passed on 2026-10-22, consistent with the random AI roster.
+- 2026-10-24 nightly QA (main 068a8b9): still open. `node test/net-parity.mjs` 14/30 desynced (same seeds, e.g.
+  `DESYNC skylinegrid seed 31900 after turn 3`). `node test/online-8p.mjs` (Nimbus) FAILED: all 4 clients diverge from
+  the server digest from turn 4 (9-turn match); the 4 clients still agree with each other.
+- 2026-10-25 nightly QA (main 08b537b, code identical to ec11524): still open. `node test/net-parity.mjs` 14/30
+  desynced (same seeds). `node test/online-8p.mjs` (Nimbus) FAILED: all 4 clients diverge from the server digest from
+  turn 4 (match ran 30 turns on the server); the 4 clients still agree with each other.
+- 2026-10-26 nightly QA (main edeeb0f, code identical to ec11524): still open. `node test/net-parity.mjs` 14/30
+  desynced (same seeds, e.g. `DESYNC skylinegrid seed 31900 after turn 3`). `node test/online-8p.mjs` (Nimbus)
+  FAILED: all 4 clients diverge from the server digest from turn 4 (12-turn match); the 4 clients still agree with
+  each other.
+- 2026-10-27 nightly QA (main e8a5813, no code change since ec11524): unchanged. `node test/net-parity.mjs` 14/30
+  desynced. `node test/online-8p.mjs` (Nimbus) FAILED: all 4 clients diverge from the server digest from turn 4
+  (17-turn match); the 4 clients still agree with each other. Fix still on held PR #16 (H-05).
+- 2026-10-28 nightly QA (main d82628c, no code change since ec11524): unchanged. `node test/net-parity.mjs` 14/30
+  desynced. `node test/online-8p.mjs` (Nimbus) passed this time — a 9-turn match, all 4 clients digest-identical to
+  the server. The 8p match is not seeded, so a short game can end before the AI Phantom plans a Blink; one pass is
+  not evidence of a fix. Fix still on held PR #16 (H-05).
+- 2026-10-29 (qa nightly): unchanged on main d2d9df1 — `node test/net-parity.mjs` 14/30 server/client matches
+  desynced; `node test/online-8p.mjs` (Nimbus, 11 turns, unseeded) passed. Fix still on held PR #16 (H-05).
+- 2026-10-30 (qa nightly): unchanged on main 51ffdbd — `node test/net-parity.mjs` 14/30 server/client matches
+  desynced. `node test/online-8p.mjs` (Nimbus, 18 turns, unseeded) **FAILED**: all 4 clients diverge from the server
+  digest from turn 4 (bot 4 HP 57 on clients vs 70 on server), yet the 4 clients agree with each other — the
+  server-only RNG draw pattern this task describes. Fix still on held PR #16 (H-05).
+- 2026-10-31 (qa nightly): unchanged on main f1787ee — `node test/net-parity.mjs` 14/30 server/client matches
+  desynced (e.g. bot 7 HP 85 on server vs 125 on client). `node test/online-8p.mjs` (Nimbus, 9 turns, unseeded)
+  passed tonight — it is timing-dependent, so a pass is not evidence of a fix. Fix still on held PR #16 (H-05).
+- 2026-11-02 (qa nightly): unchanged on main 125bb33 — `node test/net-parity.mjs` 14/30 matches desynced (same
+  seeds, e.g. bot 7 HP 85 server vs 125 client). `node test/online-8p.mjs` (Nimbus, 15 turns, unseeded) FAILED
+  tonight: all 4 clients diverge from the server digest from turn 4 (bot 0 x 749 server vs 1936 client) while
+  agreeing with each other. Fix still on held PR #16 (H-05).
+- 2026-11-03 (qa nightly): unchanged on main 073bc82 — `node test/net-parity.mjs` 14/30 matches desynced (same
+  seeds, e.g. bot 7 HP 85 server vs 125 client). `node test/online-8p.mjs` (Nimbus, 14 turns) FAILED again: all 4
+  clients leave the server digest at turn 5 (bot 0 x 1573 client vs 1578 server) and agree with each other. Fix
+  still on held PR #16 (H-05).
+- 2026-11-04 (qa nightly): unchanged on main 4ed409c — `node test/net-parity.mjs` 14/30 matches desynced (same
+  seeds as last night, e.g. skylinegrid seed 31900 bot 7 HP 85 server vs 125 client after turn 3).
+  `node test/online-8p.mjs` PASSED tonight, but the Nimbus match ended in 8 turns (14 last night, same code), before
+  the turn-5+ divergence seen before had room to show — online-8p length depends on live timing, so a pass there is
+  not evidence of a fix. Fix still on held PR #16 (H-05).
+- 2026-11-05 (qa nightly): unchanged on main d78cdfc — `node test/net-parity.mjs` 14/30 matches desynced (same
+  seeds, e.g. seed 31900 bot 7 HP 85 server vs 125 client). `node test/online-8p.mjs` passed, Nimbus 14 turns.
+  Fix still on held PR #16 (H-05).
+- 2026-11-06 (qa nightly): unchanged on main ad3060b — `node test/net-parity.mjs` 14/30 matches desynced (same
+  seeds, e.g. skylinegrid seed 31900 bot 7 HP 85 server vs 125 client after turn 3). `node test/online-8p.mjs`
+  passed, Nimbus 12 turns. Fix still on held PR #16 (H-05).
+- 2026-11-08 nightly QA (main 6a0aea0, no code change since 11-07): unchanged. `node test/net-parity.mjs` 14/30
+  desynced. `node test/online-8p.mjs` (Nimbus) FAILED this time (passed 11-07; the AI roster is random): all 4
+  clients diverge from the server digest from turn 4 (13-turn match); the 4 clients still agree with each other.
+  Fix still on held PR #16 (H-05).
+- 2026-11-09 nightly QA (main 07a6942, no code change since 11-08): unchanged. `node test/net-parity.mjs` 14/30
+  desynced (e.g. Skyline Grid seed 31900 after turn 3: bot 7 HP 85 on the server, 125 on the client).
+  `node test/online-8p.mjs` passed this time (random AI roster). Fix still on held PR #16 (H-05).
+- 2026-11-10 nightly QA (main ec2c004, no `src/`/`server/` change since 11-08): unchanged. `node test/net-parity.mjs`
+  14/30 desynced (same Skyline Grid seed 31900 after turn 3, bot 7 HP 85 server / 125 client). `online-8p` passed.
+  Fix still on held PR #16 (H-05).
+- 2026-11-11 nightly QA (main b76427e, no `src/`/`server/` change): unchanged. `node test/net-parity.mjs` 14/30
+  desynced (same Skyline Grid seed 31900 after turn 3). `online-8p` passed. Fix still on held PR #16 (H-05).
+- 2026-12-18 nightly QA (main 26ed5d5): still open. `node test/net-parity.mjs` 14/30 desynced (same seeds). `node
+  test/online-8p.mjs` (Nimbus, 13 turns) FAILED tonight after passing on 12-17: all 4 clients diverge from the server
+  digest from turn 4 (bot 6 dead on the clients, alive with 90 HP on the server), while the 4 clients still agree
+  with each other. That fits the random server-AI roster this task predicts. The fix is still on held PR #16 (H-05).

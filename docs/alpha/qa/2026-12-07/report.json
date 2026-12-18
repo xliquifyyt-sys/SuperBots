@@ -1,0 +1,67 @@
+[
+  {
+    "tag": "m1-canopyruins-1280x720",
+    "turns": 19,
+    "secs": 146,
+    "state": null,
+    "result": "DEFEAT\n\nNova · Canopy Ruins · 21 turns · turn cap\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tSkyla\t43\t0\t87\t0\t6\t—\nNova\tPhantom\t114\t62\t6\t0\t11\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  },
+  {
+    "tag": "m2-skylinegrid-390x844",
+    "turns": 7,
+    "secs": 52,
+    "state": null,
+    "result": "SHARED WIN\n\nNova, Juno · Skyline Grid · 10 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tGravitas\t0\t0\t135\t0\t2\t6\nNova\tVolt\t0\t109\t165\t1\t5\t9\nJuno\tWarden\t0\t135\t134\t1\t5\t9\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T2: turn-label wraps (TURN 2 / 20)",
+      "T3: turn-label wraps (TURN 3 / 20)",
+      "T4: turn-label wraps (TURN 4 / 20)",
+      "T5: turn-label wraps (TURN 5 / 20)",
+      "T6: turn-label wraps (TURN 6 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | 6 | Nova | 9"
+    ]
+  },
+  {
+    "tag": "m3-glacierfort-1280x720",
+    "turns": 4,
+    "secs": 29,
+    "state": null,
+    "result": "DEFEAT\n\nOrange team · Glacier Fortress · 5 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tRicochet\t0\t0\t130\t0\t0\t3\nNova\tBulwark\t0\t55\t18\t0\t1\t4\nJuno\tSkyla\t0\t43\t140\t0\t2\t4\nKilo\tMagmaw\t115\t75\t25\t1\t1\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  },
+  {
+    "tag": "m4-cloudsteps-390x844",
+    "turns": 10,
+    "secs": 51,
+    "state": null,
+    "result": "SHARED WIN\n\nYou, Nova · Cloud Steps · 11 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tMagmaw\t0\t85\t148\t0\t2\t10\nNova\tBulwark\t0\t108\t145\t0\t3\t10\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T2: turn-label wraps (TURN 2 / 20)",
+      "T3: turn-label wraps (TURN 3 / 20)",
+      "T4: turn-label wraps (TURN 4 / 20)",
+      "T5: turn-label wraps (TURN 5 / 20)",
+      "T6: turn-label wraps (TURN 6 / 20)",
+      "T7: turn-label wraps (TURN 7 / 20)",
+      "T8: turn-label wraps (TURN 8 / 20)",
+      "T9: turn-label wraps (TURN 9 / 20)",
+      "T10: turn-label wraps (TURN 10 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | 10 | Nova | 10"
+    ]
+  },
+  {
+    "tag": "m5-magmaworks-1280x720",
+    "turns": 10,
+    "secs": 75,
+    "state": null,
+    "result": "DEFEAT\n\nNova · Magma Works · 12 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tPhantom\t0\t80\t130\t0\t0\t5\nNova\tWarden\t18\t166\t152\t1\t5\t—\nJuno\tGravitas\t0\t150\t146\t1\t3\t11\nKilo\tRicochet\t0\t80\t40\t0\t3\t5\nMira\tVolt\t0\t80\t155\t1\t3\t5\nOzzy\tSkyla\t0\t25\t170\t0\t3\t8\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  }
+]

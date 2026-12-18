@@ -3,6 +3,9 @@
 
 import { PHYS, DMG, AI_AIM } from '../core/defs.js';
 
+import { distSegPoly } from '../core/sim.js';
+import { AI_POWERUP } from '../core/defs.js';
+
 const DEG = Math.PI / 180;
 const PROJECTILE_SPECIALS = ['siegeShell', 'emberSpit', 'staticField', 'anchorBolt', 'pinball', 'splitShot', 'singularity', 'toxicBomb'];
 const JUMP_SPECIALS = ['moltenSlam', 'updraft', 'blinkStrike'];
@@ -107,6 +110,19 @@ export class AIPlanner {
     return d;
   }
 
+  // What landing at (lx, ly) is worth toward power-up pu (M0-14). A pickup this turn scores in
+  // full even on the power-up's last turn; getting closer scores a little, but only if the rest
+  // of the way fits in the turns it has left after this one.
+  powerupValue(b, pu, lx, ly) {
+    const P = AI_POWERUP;
+    const full = pu.id === 'repair' && b.hp < b.maxHp * P.repairHpFrac ? P.repairValue : P.value;
+    const dThen = Math.hypot(pu.x - lx, pu.y - ly);
+    if (dThen < P.pickupRange) return full;
+    if (Math.ceil((dThen - P.pickupRange) / P.reachPerTurn) > pu.turnsLeft - 1) return 0; // gone before we get there
+    const closed = Math.hypot(pu.x - b.x, pu.y - b.y) - dThen;
+    return closed > 0 ? full * P.approachMul * Math.min(1, closed / P.reachPerTurn) : 0;
+  }
+
   aimSamples(count) {
     const out = [];
     const angles = Math.max(8, Math.round(count / 6));
@@ -196,10 +212,15 @@ export class AIPlanner {
         for (const e of enemies) {
           const dx = e.x - b.x, dy = e.y - b.y, d = Math.hypot(dx, dy) || 1;
           const aim = { dx: dx / d, dy: dy / d, power: 1 };
+          // Same segment and body-outline test as World.chainArc (spec 03): beam segment vs placed hull.
+          const { x2: ex, y2: ey } = w.beamSegment(b, aim);
           let hits = 0;
-          for (const o of enemies) { const t = (o.x - b.x) * aim.dx + (o.y - b.y) * aim.dy; if (t > 0 && Math.hypot(o.x - (b.x + aim.dx * t), o.y - (b.y + aim.dy * t)) < 0.7) hits++; }
-          const score = 30 * hits + (hits && enemies.some((o) => o !== e && Math.hypot(o.x - e.x, o.y - e.y) < 6) ? 15 : 0);
-          if (!best || score > best.score) best = { key: slot, aim, score: score * (0.7 + iq * 0.5), debug: 'chainArc' };
+          for (const o of enemies) if (distSegPoly(b.x, b.y, ex, ey, w.botPoly(o)) <= sp.beamHalfWidth) hits++;
+          // The beam hits teammates too; with friendly fire on they take the full damage (M0-16).
+          let allies = 0;
+          if (w.settings.friendlyFire) for (const o of w.bots) if (o.alive && o !== b && w.sameTeam(o, b) && distSegPoly(b.x, b.y, ex, ey, w.botPoly(o)) <= sp.beamHalfWidth) allies++;
+          const score = (30 * hits + (hits && enemies.some((o) => o !== e && Math.hypot(o.x - e.x, o.y - e.y) < sp.arcRange) ? 15 : 0) - sp.aiTeammatePenalty * allies) * (0.7 + iq * 0.5);
+          if (!best || score > best.score) best = { key: slot, aim, score, debug: 'chainArc' };
         }
         return best;
       }
@@ -283,7 +304,7 @@ export class AIPlanner {
       if (type === 'jump' && !wantMove && (this.threat || 0) < 8 && !camping) score -= 10;
       if (type === 'jump' && camping && moved > 2) score += 6 + 3 * Math.min(4, b.stillTurns); // sitting in one spot under fire gets stale
       // Power-ups
-      for (const pu of w.powerups) { const d = Math.hypot(pu.x - lx, pu.y - ly); if (d < 1.4) score += pu.id === 'repair' && b.hp < b.maxHp * 0.7 ? 34 : 22; }
+      for (const pu of w.powerups) score += this.powerupValue(b, pu, lx, ly);
       // Spacing from enemies
       if (nearest) {
         const dNow = Math.hypot(nearest.x - b.x, nearest.y - b.y), dThen = Math.hypot(nearest.x - lx, nearest.y - ly);
