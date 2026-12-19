@@ -52,6 +52,14 @@ if (process.env.QA_SET === '6') MATCHES.splice(0, MATCHES.length,
   { vp: [390, 844], me: 'skyla', ai: ['magmaw', 'volt'], map: 'magmaworks', mode: 'ffa' },
   { vp: [1280, 720], me: 'bulwark', ai: ['ricochet', 'magmaw', 'gravitas'], map: 'nimbus', mode: 'ffa' },
 );
+// QA_SET=7: Temple Crossing on a phone (no other set has it) plus new bot/map pairings on the sky, jungle and ice maps.
+if (process.env.QA_SET === '7') MATCHES.splice(0, MATCHES.length,
+  { vp: [390, 844], me: 'ricochet', ai: ['phantom', 'bulwark'], map: 'templecrossing', mode: 'ffa' },
+  { vp: [1280, 720], me: 'warden', ai: ['magmaw', 'volt'], map: 'cloudsteps', mode: 'ffa' },
+  { vp: [390, 844], me: 'volt', ai: ['skyla', 'gravitas', 'warden'], map: 'canopyruins', mode: 'teams' },
+  { vp: [1280, 720], me: 'gravitas', ai: ['bulwark'], map: 'glacierfort', mode: 'ffa' },
+  { vp: [1280, 720], me: 'magmaw', ai: ['skyla', 'ricochet', 'phantom'], map: 'skylinegrid', mode: 'ffa' },
+);
 let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
 const report = [];

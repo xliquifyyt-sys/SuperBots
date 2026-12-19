@@ -6508,3 +6508,81 @@ self-eliminations) both skew these numbers.
   Neither branch was re-tested this run.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-20 (night) — nightly QA (qa)
+- **Main:** 3a83a3a (run log 2026-12-20, #284). Since the 12-19 nightly there are only run-log commits (#282–#284), with no
+  `src/`, `server/`, `test/` or `scripts/ci/` change. Balance and headless give the same numbers as last night.
+- **Suites (2 cores, run one after another; the UI playthrough and the QA-55 test work overlapped determinism and stress,
+  so those two wall times are a little high):**
+
+| Suite | Result | Wall |
+|---|---|---|
+| determinism 12 | pass | 104 s |
+| rules | pass | 0 s |
+| spawns | pass | 0 s |
+| stress 250 | pass (0 errors, 0 no-winner, 0 sudden death, avg 10.5 turns) | 619 s |
+| bughunt 5 | pass — NO ISSUES FOUND | 170 s |
+| features | pass (no events missing) | 271 s |
+| headless 60 | pass (0 errors, 4 draws) | 109 s |
+| balance 4 | pass (report) | 132 s |
+| balance-gate 2 | pass | 64 s |
+| online | pass | 50 s |
+| online-browser | pass | 80 s |
+| online-maps | pass | 3 s |
+| online-settings-layout | pass | 5 s |
+| browser (static :8123) | pass | 44 s |
+| mapid | pass | 1 s |
+| online-8p (not in CI) | pass tonight; the AI roster is random, and it failed on 12-18 | 34 s |
+| net-parity (not in CI) | **FAIL**, 14/30 desync, unchanged (QA-1) | 25 s |
+| backdrop-seam (new, not in CI) | **FAIL**, 1609/18875 frames (QA-55, filed tonight) | 16 s |
+| floor-edge (not in CI) | **FAIL**, already filed (QA-54) | 0 s |
+| lobby-maplist / callout-fit / label-tag-overlap / nameplate-edge / callout-nameplate / label-stack (not in CI) | **FAIL**, already filed (QA-12, 19, 21, 22, 26, 29) | 0–2 s each |
+| screen-overflow / fx-occlusion (not in CI) | **FAIL**, already filed (QA-30, QA-20) | 2 / 1 s |
+| help-text / buff-duration / overheal-decay / sd-mines / gale-powerup / repair-overheal / magmaw-lava / powerup-desc / static-field-linger (not in CI) | **FAIL**, already filed (QA-35…45) | 0 s each |
+| turn-count / aim-readout-overlap / plan-bar-fit / playback-framing / preview-fidelity (not in CI) | **FAIL**, already filed (QA-8, 31, 32, 34, 46) | 1–22 s |
+| roster-dead-row (not in CI) | **FAIL**, already filed (QA-51) | 0 s |
+| dead-killer-credit (not in CI) | **FAIL**, already filed (QA-47) | 99 s |
+| wrap-bounds (not in CI) | **FAIL**, already filed (QA-50) | 248 s |
+| terrain-embed / rotate-midmatch / quit-requeue / playback-speed / pause-freeze / overkill-stats / hp-bounds / rematch-record (not in CI) | pass | 21–129 s |
+| team-win-credit / ringout-credit / teams-wipe / ai-selfkill (not in CI, report mode) | exit 0; these report QA-28, 27, 49, 3 without failing | 66–167 s |
+
+  `test/` still has no perf, swarm or ai-usage tests. Every CI gate run tonight is green on main.
+- **1v1 balance** (`node test/balance.mjs 4`, 224 duels, avg 7.5 turns), identical to 12-19:
+
+| Bot | Win % | Avg dmg |
+|---|---|---|
+| bulwark | 59% | 96 |
+| magmaw | 43% | 68 |
+| volt | 55% | 115 |
+| warden | 61% | 96 |
+| skyla | 14% | 53 |
+| phantom | 16% | 36 |
+| ricochet | 54% | 90 |
+| gravitas | 50% | 68 |
+
+  Skyla (14%) and Phantom (16%) are still far below the rest (headless 60 FFA: Skyla 0/35 wins, Phantom 6/39).
+- **UI playthroughs** (new set 7, `QA_SET=7 node test/qa-playthrough.mjs`, 231 s). It has the first Temple Crossing match at
+  390x844. Five JPEGs and `report.json` are in `docs/alpha/qa/2026-12-20/`. Matches:
+  - Ricochet v Phantom+Bulwark on Temple Crossing, 390x844: DEFEAT, Juno, last death T13.
+  - Warden v Magmaw+Volt on Cloud Steps, 1280x720: DEFEAT, Nova, last death T5.
+  - Volt in a 4p Teams game on Canopy Ruins, 390x844: VICTORY, Blue team, last death T10.
+  - Gravitas v Bulwark on Glacier Fortress, 1280x720: DEFEAT, Nova, last death T4.
+  - Magmaw v Skyla+Ricochet+Phantom on Skyline Grid, 1280x720: DEFEAT, Juno, last death T10.
+
+  All five reached the results screen with no page errors and no non-finite or off-map bots. New: **QA-55**. The painted
+  background repeats with a hard vertical seam when the camera moves off-centre
+  (`m2-cloudsteps-1280x720-plan-T5.jpg`, x≈156). Repeats only:
+  - QA-27/47: Skyline Grid had 3 deaths and 1 KO credited; Temple Crossing had 2 deaths and 1.
+  - QA-3: Skyla died on turn 1 of Skyline Grid with 0 damage taken (`m5-skylinegrid-1280x720-result.jpg`).
+  - QA-10/21: three nameplates pile up and "Overclock" covers Kilo's (`m3-canopyruins-390x844-resolve-T2.jpg`).
+  - QA-19/26: "SIEGE SHELL" and "TOXIC BOMB" overflow their pills (`m1-templecrossing-390x844-plan-T5.jpg`).
+  - QA-6: both opponents are off-screen in portrait plan T1 on Temple Crossing (`m1-templecrossing-390x844-plan-T1.jpg`).
+  - QA-7: the roster covers Juno's nameplate on Cloud Steps. QA-9: FIRE and SKIP are near-invisible there.
+  - QA-33: the "ELIMINATED · SPECTATING" dot hangs at the end of its line; the banner also sits on the "Juno KO" callout.
+  - QA-25: smoke draws as square blocks. QA-54: the water stops short of the right edge on phones.
+  - QA-5 and QA-4: the turn label wraps and results columns are off-screen in 2/2 portrait matches.
+  - QA-13: "You (you)". QA-8: results show one turn too many, 5/5.
+- **Filed:** QA-55 (P2, client-ui). **Tests added:** `test/backdrop-seam.mjs` (fails on main until QA-55 is fixed; not in
+  CI) and playthrough set 7. QA-1 log updated.
+- **P0 still open on main:** QA-1 online desync (net-parity 14/30), the same root cause as before. It is waiting on
+  Ganesh's call on PR #16 (H-05). No CI gate is red on main and there is no new crash or desync class.

@@ -1,0 +1,66 @@
+[
+  {
+    "tag": "m1-templecrossing-390x844",
+    "turns": 12,
+    "secs": 77,
+    "state": null,
+    "result": "DEFEAT\n\nJuno · Temple Crossing · 14 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tRicochet\t0\t0\t80\t0\t0\t1\nNova\tPhantom\t0\t55\t132\t0\t8\t13\nJuno\tBulwark\t85\t187\t95\t1\t4\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T9: turn-label wraps (TURN 10 / 20)",
+      "T10: turn-label wraps (TURN 11 / 20)",
+      "T11: turn-label wraps (TURN 12 / 20)",
+      "T12: turn-label wraps (TURN 13 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | 1 | Nova | 13"
+    ]
+  },
+  {
+    "tag": "m2-cloudsteps-1280x720",
+    "turns": 5,
+    "secs": 28,
+    "state": null,
+    "result": "DEFEAT\n\nNova · Cloud Steps · 6 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tWarden\t0\t91\t135\t0\t1\t4\nNova\tMagmaw\t39\t115\t101\t1\t3\t—\nJuno\tVolt\t0\t105\t145\t0\t3\t5\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  },
+  {
+    "tag": "m3-canopyruins-390x844",
+    "turns": 10,
+    "secs": 51,
+    "state": null,
+    "result": "VICTORY\n\nBlue team · Canopy Ruins · 11 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tVolt\t15\t0\t115\t0\t4\t—\nNova\tSkyla\t0\t0\t140\t0\t2\t3\nJuno\tGravitas\t15\t140\t115\t2\t3\t—\nKilo\tWarden\t0\t210\t135\t0\t4\t10\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T2: turn-label wraps (TURN 2 / 20)",
+      "T3: turn-label wraps (TURN 3 / 20)",
+      "T4: turn-label wraps (TURN 4 / 20)",
+      "T5: turn-label wraps (TURN 5 / 20)",
+      "T6: turn-label wraps (TURN 6 / 20)",
+      "T7: turn-label wraps (TURN 7 / 20)",
+      "T8: turn-label wraps (TURN 8 / 20)",
+      "T9: turn-label wraps (TURN 9 / 20)",
+      "T10: turn-label wraps (TURN 10 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | — | Nova | 3"
+    ]
+  },
+  {
+    "tag": "m4-glacierfort-1280x720",
+    "turns": 4,
+    "secs": 23,
+    "state": null,
+    "result": "DEFEAT\n\nNova · Glacier Fortress · 5 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tGravitas\t0\t0\t130\t0\t1\t4\nNova\tBulwark\t140\t130\t0\t1\t1\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  },
+  {
+    "tag": "m5-skylinegrid-1280x720",
+    "turns": 10,
+    "secs": 52,
+    "state": null,
+    "result": "DEFEAT\n\nJuno · Skyline Grid · 11 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tMagmaw\t0\t31\t153\t0\t2\t10\nNova\tSkyla\t0\t0\t0\t0\t1\t1\nJuno\tRicochet\t95\t95\t25\t1\t6\t—\nKilo\tPhantom\t0\t33\t10\t0\t4\t7\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  }
+]
