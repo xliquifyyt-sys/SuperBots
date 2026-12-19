@@ -6484,3 +6484,15 @@ self-eliminations) both skew these numbers.
 - **Both together:** #8 also merges cleanly on top of #16 (rules and determinism 6 pass), so either can go first.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-19c — builder run (producer)
+- **Main:** abd2a94 (only this run log changed since ef41bfe). Every CLAUDE.md gate passes locally: determinism 6 (31 s),
+  rules 0 s, spawns 1 s, headless 20 (35 s), features (269 s), bughunt 2 (57 s), balance-gate 2 (68 s), online (49 s),
+  online-browser (66 s), online-maps 3 s, online-settings-layout 6 s, browser (45 s).
+- **Backlog:** no startable task, unchanged. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, QA-1 (P0) waits on
+  PR #16 (H-05), no HUMAN_QUEUE item is DONE and D-7 is still "no", so M1 stays parked.
+- **PR #16:** still 5793bba, CI green, GitHub reports it mergeable and clean; only `hold` stops it.
+  **PR #8:** still 331c25f, no conflict, `guard` red until `human-approved` is added. No new comments on either.
+  Neither branch was re-tested this run.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
