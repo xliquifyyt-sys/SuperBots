@@ -26,6 +26,8 @@ function jpegSize(buf) {
 const stat = {}; let bad = 0, frames = 0;
 for (const mapId of MAP_IDS) {
   if (!manifest[mapId]) continue;
+  // backgrounds.js has no manifest in Node and falls back to these values, so a map tuned differently would be checked wrongly.
+  if ((manifest[mapId].parallax ?? 0.25) !== 0.25 || (manifest[mapId].anchor ?? 'bottom') !== 'bottom') throw new Error(`${mapId}: manifest tuning differs from the default this test uses`);
   const img = jpegSize(readFileSync(new URL('../art/maps/bg/' + manifest[mapId].file, import.meta.url)));
   for (let k = 0; k < per; k++) {
     const seed = 5500 + k * 13 + mapId.length;

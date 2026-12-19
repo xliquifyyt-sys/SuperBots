@@ -17,7 +17,7 @@ copy of the painting.
 
 Cause: `drawBackground()` in `src/render/backgrounds.js` repeats the image sideways ("so a wide map never runs past its
 edge"), but the art is not made to tile. The left and right edge columns of all ten `art/maps/bg/*.jpg` differ by 18 to 54 levels per
-channel on average, against 0.3 to 6 between two neighbouring columns. The image is cover-fitted, so the spare width
+channel on average, against less than 7 between two neighbouring columns. The image is cover-fitted, so the spare width
 on each side is small: about 131 px at 1280x720 and 0 px at 844x390. A pan or zoom toward one side of the map uses it up.
 
 Expected: the background is one continuous painting in every camera position.

@@ -6572,7 +6572,7 @@ self-eliminations) both skew these numbers.
   All five reached the results screen with no page errors and no non-finite or off-map bots. New: **QA-55**. The painted
   background repeats with a hard vertical seam when the camera moves off-centre
   (`m2-cloudsteps-1280x720-plan-T5.jpg`, x≈156). Repeats only:
-  - QA-27/47: Skyline Grid had 3 deaths and 1 KO credited; Temple Crossing had 2 deaths and 1.
+  - QA-27/47: Skyline Grid had 3 deaths and 1 KO credited; Temple Crossing and Cloud Steps each had 2 deaths and 1.
   - QA-3: Skyla died on turn 1 of Skyline Grid with 0 damage taken (`m5-skylinegrid-1280x720-result.jpg`).
   - QA-10/21: three nameplates pile up and "Overclock" covers Kilo's (`m3-canopyruins-390x844-resolve-T2.jpg`).
   - QA-19/26: "SIEGE SHELL" and "TOXIC BOMB" overflow their pills (`m1-templecrossing-390x844-plan-T5.jpg`).
