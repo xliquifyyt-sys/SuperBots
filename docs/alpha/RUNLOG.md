@@ -6598,3 +6598,14 @@ self-eliminations) both skew these numbers.
   Neither branch was re-tested this run.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-20c — builder run (producer)
+- **Main:** b5d04dd (only the run log changed since 0b6736a). Every CLAUDE.md gate passes locally: determinism 6 (47 s),
+  rules 1 s, spawns 0 s, headless 20 (57 s), features (462 s), bughunt 2 (94 s), balance-gate 2 (115 s), online (50 s),
+  online-browser (89 s), online-maps 4 s, online-settings-layout 9 s, browser (49 s).
+- **Backlog:** no startable task, unchanged. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, QA-1 (P0) waits on
+  PR #16 (H-05), no HUMAN_QUEUE item is DONE and D-7 is still "no", so M1 stays parked.
+- **PR #16:** still 5793bba, all four CI gates green, only `hold` stops it. **PR #8:** still 331c25f, `guard` red until
+  `human-approved` is added. No new comments on either. Neither branch was re-tested this run.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
