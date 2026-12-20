@@ -47,3 +47,8 @@ Actual: it picks those moves.
   in mid-air and falls into the water (verified with a script reading `pendingActions[1].aim` and the
   `blink` event). Held PR #16 (QA-1) already carries the `tx`/`ty` pass-through and a `footingSafe` check,
   so most of the Phantom share should drop when #16 lands; re-measure then.
+- 2026-12-21 (qa, nightly on d81e48c): the UI playthrough (set 8, Ricochet+Gravitas v Warden+Phantom Teams on Frozen Keel,
+  1280x720) had Phantom die on T1 and two more bots die on T6, all with 0 damage taken. A headless check of the same
+  4-bot Teams line-up on Frozen Keel at normal difficulty (seeds 1–30, scratch script, not committed) gave 30 undamaged
+  `fell` deaths out of 91; Phantom fell on T1 after its s1 (Blink) in 16/30 games. This is the T1 point-target Blink
+  bug described in the 10-16 log, so it is not a new task. It still waits on PR #16.
