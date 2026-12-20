@@ -60,6 +60,14 @@ if (process.env.QA_SET === '7') MATCHES.splice(0, MATCHES.length,
   { vp: [1280, 720], me: 'gravitas', ai: ['bulwark'], map: 'glacierfort', mode: 'ffa' },
   { vp: [1280, 720], me: 'magmaw', ai: ['skyla', 'ricochet', 'phantom'], map: 'skylinegrid', mode: 'ffa' },
 );
+// QA_SET=8: Nimbus FFA, Skyline Grid and Cloud Steps on a phone; Temple Crossing FFA and Frozen Keel Teams on desktop.
+if (process.env.QA_SET === '8') MATCHES.splice(0, MATCHES.length,
+  { vp: [1280, 720], me: 'skyla', ai: ['volt', 'ricochet'], map: 'templecrossing', mode: 'ffa' },
+  { vp: [390, 844], me: 'magmaw', ai: ['bulwark'], map: 'nimbus', mode: 'ffa' },
+  { vp: [1280, 720], me: 'ricochet', ai: ['warden', 'gravitas', 'phantom'], map: 'frozenkeel', mode: 'teams' },
+  { vp: [390, 844], me: 'phantom', ai: ['volt'], map: 'skylinegrid', mode: 'ffa' },
+  { vp: [390, 844], me: 'gravitas', ai: ['magmaw', 'skyla'], map: 'cloudsteps', mode: 'ffa' },
+);
 let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
 const report = [];
