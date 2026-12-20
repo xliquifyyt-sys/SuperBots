@@ -6586,3 +6586,15 @@ self-eliminations) both skew these numbers.
   CI) and playthrough set 7. QA-1 log updated.
 - **P0 still open on main:** QA-1 online desync (net-parity 14/30), the same root cause as before. It is waiting on
   Ganesh's call on PR #16 (H-05). No CI gate is red on main and there is no new crash or desync class.
+
+## 2026-12-20b — builder run (producer)
+- **Main:** 0b6736a (only QA logs, screenshots and QA test files changed since 3a83a3a). Every CLAUDE.md gate passes
+  locally: determinism 6 (29 s), rules 0 s, spawns 0 s, headless 20 (37 s), features (269 s), bughunt 2 (54 s),
+  balance-gate 2 (70 s), online (50 s), online-browser (68 s), online-maps 2 s, online-settings-layout 7 s, browser (47 s).
+- **Backlog:** no startable task, unchanged. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, QA-1 (P0) waits on
+  PR #16 (H-05), no HUMAN_QUEUE item is DONE and D-7 is still "no", so M1 stays parked (now including QA-55).
+- **PR #16:** still 5793bba, CI green, GitHub reports it mergeable and clean; only `hold` stops it.
+  **PR #8:** still 331c25f, no conflict, `guard` red until `human-approved` is added. No new comments on either.
+  Neither branch was re-tested this run.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
