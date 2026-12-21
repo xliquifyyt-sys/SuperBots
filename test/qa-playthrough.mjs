@@ -68,6 +68,14 @@ if (process.env.QA_SET === '8') MATCHES.splice(0, MATCHES.length,
   { vp: [390, 844], me: 'phantom', ai: ['volt'], map: 'skylinegrid', mode: 'ffa' },
   { vp: [390, 844], me: 'gravitas', ai: ['magmaw', 'skyla'], map: 'cloudsteps', mode: 'ffa' },
 );
+// QA_SET=9: Ember Pit, Glacier Fort Teams and a 5-bot Magmaworks on a phone; Neon Alley and Canopy Ruins duels on desktop.
+if (process.env.QA_SET === '9') MATCHES.splice(0, MATCHES.length,
+  { vp: [390, 844], me: 'bulwark', ai: ['skyla', 'phantom'], map: 'emberpit', mode: 'ffa' },
+  { vp: [1280, 720], me: 'warden', ai: ['gravitas'], map: 'neonalley', mode: 'ffa' },
+  { vp: [390, 844], me: 'skyla', ai: ['ricochet', 'magmaw', 'volt'], map: 'glacierfort', mode: 'teams' },
+  { vp: [1280, 720], me: 'phantom', ai: ['magmaw'], map: 'canopyruins', mode: 'ffa' },
+  { vp: [390, 844], me: 'volt', ai: ['bulwark', 'warden', 'gravitas', 'ricochet'], map: 'magmaworks', mode: 'ffa' },
+);
 let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
 const report = [];

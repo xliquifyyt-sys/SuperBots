@@ -6735,3 +6735,80 @@ self-eliminations) both skew these numbers.
 - **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** any one of these unblocks the pipeline: H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-22 (night) — nightly QA (qa)
+- **Main:** 2da0e53 (run log 2026-12-22, #292). Since the 12-21 nightly (#289) the only changes are run-log commits
+  (#290–#292). Nothing in `src/`, `server/` or `scripts/ci/` changed, and balance and headless give the same numbers.
+- **Suites** (2 cores, run one after another; the UI playthrough ran alongside determinism and stress, so those wall
+  times are high). `CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`. The prompt's
+  `chromium-*/chrome-linux/chrome` still matches nothing (QA-52):
+
+| Suite | Result | Wall |
+|---|---|---|
+| determinism 12 | pass | 165 s |
+| rules | pass | 1 s |
+| spawns | pass | 0 s |
+| stress 250 | pass (0 errors, 0 no-winner, 0 sudden death, avg 10.5 turns) | 922 s |
+| bughunt 5 | pass — NO ISSUES FOUND | 265 s |
+| features | pass (no specials, power-ups or events missing) | 360 s |
+| headless 60 | pass (0 errors, 4 draws) | 167 s |
+| balance 4 | pass (report) | 228 s |
+| balance-gate 2 | pass | 111 s |
+| online | pass | 50 s |
+| online-browser | pass | 77 s |
+| online-maps | pass | 3 s |
+| online-settings-layout | pass | 8 s |
+| browser (static :8123) | pass | 32 s |
+| mapid | pass | 0 s |
+| online-8p (not in CI) | pass tonight (Nimbus, 11 turns, all 4 clients on the same digest). The AI roster is random, so QA-1 can still hit it | 36 s |
+| net-parity (not in CI) | **FAIL**, 14/30 desync, unchanged (QA-1) | 37 s |
+| backdrop-seam / floor-edge (not in CI) | **FAIL**, already filed (QA-55, QA-54) | 26 / 0 s |
+| lobby-maplist / callout-fit / label-tag-overlap / nameplate-edge / callout-nameplate / label-stack (not in CI) | **FAIL**, already filed (QA-12, 19, 21, 22, 26, 29) | 1–2 s each |
+| screen-overflow / fx-occlusion (not in CI) | **FAIL**, already filed (QA-30, QA-20) | 4 / 1 s |
+| help-text / buff-duration / overheal-decay / sd-mines / gale-powerup / repair-overheal / magmaw-lava / powerup-desc / static-field-linger (not in CI) | **FAIL**, already filed (QA-35…45) | 0–1 s each |
+| turn-count / aim-readout-overlap / plan-bar-fit / playback-framing / preview-fidelity (not in CI) | **FAIL**, already filed (QA-8, 31, 32, 34, 46) | 2–31 s |
+| roster-dead-row (not in CI) | **FAIL**, already filed (QA-51) | 0 s |
+| dead-killer-credit (not in CI) | **FAIL**, already filed (QA-47) | 167 s |
+| wrap-bounds (not in CI) | **FAIL**, already filed (QA-50) | 406 s |
+| terrain-embed / rotate-midmatch / quit-requeue / playback-speed / pause-freeze / overkill-stats / hp-bounds / rematch-record (not in CI) | pass | 22–159 s |
+| ai-selfkill / team-win-credit / ringout-credit / teams-wipe (not in CI, report mode) | exit 0. They report QA-3 (58/280 = 20.7%), QA-28, QA-27 and QA-49 without failing | 102–245 s |
+| **status-tick-win (new, report mode)** | exit 0. It reports QA-56: of 42 FFA matches, 5 were shared wins, 1 named no winner, and in 1 an uncredited bot outlived the credited one | 61 s |
+
+  `test/` still has no perf, swarm or ai-usage tests. Every CI gate run tonight is green on main.
+- **1v1 balance** (`node test/balance.mjs 4`, 224 duels, avg 7.5 turns). The numbers are the same as on 12-19, 12-20 and 12-21:
+
+| Bot | Win % | Avg dmg |
+|---|---|---|
+| bulwark | 59% | 96 |
+| magmaw | 43% | 68 |
+| volt | 55% | 115 |
+| warden | 61% | 96 |
+| skyla | 14% | 53 |
+| phantom | 16% | 36 |
+| ricochet | 54% | 90 |
+| gravitas | 50% | 68 |
+
+  Skyla (14%) and Phantom (16%) are still far below the rest. In headless 60 FFA, Skyla won 0 of 35 games and Phantom 6 of 39.
+- **UI playthroughs** (new set 9, `QA_SET=9 node test/qa-playthrough.mjs`, 350 s). The set adds Ember Pit FFA, Glacier Fort Teams and a 5-bot
+  Magma Works on a phone, plus Neon Alley and Canopy Ruins duels on desktop. The five JPEGs and `report.json` are in
+  `docs/alpha/qa/2026-12-22/`. Matches:
+  - Bulwark v Skyla+Phantom on Ember Pit, 390x844: VICTORY. Both AIs died (T4, T5) and You dealt and took 0 damage.
+  - Warden v Gravitas on Neon Alley, 1280x720: DEFEAT, Nova won, last death T13.
+  - Skyla in a 4p Teams game on Glacier Fort, 390x844: DEFEAT, Blue team won, last death T9.
+  - Phantom v Magmaw on Canopy Ruins, 1280x720: DEFEAT, Nova won, last death T16.
+  - Volt in a 5-bot FFA on Magma Works, 390x844: **SHARED WIN — Juno**, but every bot died and Kilo died last (T8 vs
+    Juno T7). That is the new bug **QA-56**.
+
+  All five reached the results screen. There were no page errors and no non-finite or off-map bots. Already filed:
+  - QA-3: the Ember Pit AIs fell without being hit by You.
+  - QA-27/47: KOs are under-credited on Glacier Fort.
+  - QA-15: the portrait playback camera shows mostly sky (`m3-glacierfort-390x844-resolve-T6.jpg`, `m1` T2).
+  - QA-10/29: the nameplates stack on Glacier Fort T6.
+  - QA-53: the "Spike mine next turn" banner sits at the top.
+  - QA-5 and QA-4: the turn label wraps and the results columns are off-screen in all 3 portrait matches.
+  - QA-13: "You (you)". QA-24: the knocked-out You sees SHARED WIN in red on Magma Works.
+- **Filed:** QA-56 (P1, gameplay, M1): a pre-turn Poison/Burn tick kills the last bot standing, so the win goes to
+  bots that died the turn before, or to nobody (`ids: []`, seed 77027). Reproduced headlessly on seeds 77027 and 77036.
+  **Tests added:** `test/status-tick-win.mjs` (report mode; `STRICT=1` exits 1) and playthrough set 9.
+- **P0 still open on main:** QA-1 online desync (net-parity 14/30). The fix waits on Ganesh's call on PR #16 (H-05).
+  No CI gate is red on main, and there is no new crash or desync class.
