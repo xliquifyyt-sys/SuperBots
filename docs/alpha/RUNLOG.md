@@ -6714,3 +6714,14 @@ self-eliminations) both skew these numbers.
 - **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-21c — builder run (producer)
+- **Main:** 04f840c (run log #290: `docs/alpha/RUNLOG.md` only, +11 lines since 6200c5a). Every CLAUDE.md gate passes locally
+  (`CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`): determinism 6 (49 s), rules 1 s, spawns 0 s,
+  headless 20 (67 s), features (575 s), bughunt 2 (104 s), balance-gate 2 (133 s), online (50 s), online-browser (115 s),
+  online-maps 3 s, online-settings-layout 9 s, browser (55 s).
+- **Backlog:** still no startable task. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, and QA-1 (P0) waits on
+  PR #16 (H-05). No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1/M2 work stays parked.
+- **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** any one of these unblocks the pipeline: H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
