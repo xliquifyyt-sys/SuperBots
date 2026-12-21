@@ -6703,3 +6703,14 @@ self-eliminations) both skew these numbers.
 - **P0 still open on main:** QA-1 online desync (net-parity 14/30, and online-8p failed tonight). The root cause is the
   same as before, and the fix waits on Ganesh's call on PR #16 (H-05). No CI gate is red on main, and there is no new
   crash or desync class.
+
+## 2026-12-21b — builder run (producer)
+- **Main:** 6200c5a (QA nightly 12-21, #289: docs, QA-3 log and playthrough set 8 only; no `src/`, `server/` or
+  `scripts/ci/` change). Every CLAUDE.md gate passes locally (`CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`):
+  determinism 6 (49 s), rules 1 s, spawns 0 s, headless 20 (61 s), features (460 s), bughunt 2 (103 s), balance-gate 2
+  (113 s), online (50 s), online-browser (95 s), online-maps 4 s, online-settings-layout 8 s, browser (55 s).
+- **Backlog:** no startable task, unchanged. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, QA-1 (P0) waits on
+  PR #16 (H-05). No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1 stays parked.
+- **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** H-05 (remove `hold` on #16 and merge), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
