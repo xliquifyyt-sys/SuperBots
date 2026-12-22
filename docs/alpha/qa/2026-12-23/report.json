@@ -1,0 +1,74 @@
+[
+ {
+  "tag": "m1-templecrossing-390x844",
+  "turns": 3,
+  "secs": 19,
+  "state": null,
+  "result": "DEFEAT\n\nNova \u00b7 Temple Crossing \u00b7 4 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tMagmaw\t0\t0\t60\t0\t1\t3\nNova\tWarden\t130\t0\t0\t0\t1\t\u2014\nJuno\tRicochet\t0\t60\t45\t0\t2\t2\nREMATCH\nLOBBY\nMENU",
+  "errors": [],
+  "issues": [
+   "T1: turn-label wraps (TURN 1 / 20)",
+   "T2: turn-label wraps (TURN 2 / 20)",
+   "T3: turn-label wraps (TURN 3 / 20)",
+   "results table cells off-screen: Player | Died | You (you) | 3 | Nova | \u2014"
+  ]
+ },
+ {
+  "tag": "m2-nimbus-1280x720",
+  "turns": 10,
+  "secs": 94,
+  "state": null,
+  "result": "SHARED WIN\n\nYou, Nova, Kilo \u00b7 Nimbus Reach \u00b7 13 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tSkyla\t0\t78\t145\t0\t4\t12\nNova\tBulwark\t0\t135\t160\t0\t3\t12\nJuno\tVolt\t0\t170\t130\t0\t3\t4\nKilo\tGravitas\t0\t100\t133\t2\t1\t12\nREMATCH\nLOBBY\nMENU",
+  "errors": [],
+  "issues": []
+ },
+ {
+  "tag": "m3-frozenkeel-390x844",
+  "turns": 9,
+  "secs": 46,
+  "state": null,
+  "result": "VICTORY\n\nYou \u00b7 Frozen Keel \u00b7 10 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tRicochet\t120\t25\t0\t0\t3\t\u2014\nNova\tSkyla\t0\t0\t115\t0\t3\t9\nREMATCH\nLOBBY\nMENU",
+  "errors": [],
+  "issues": [
+   "T1: turn-label wraps (TURN 1 / 20)",
+   "T2: turn-label wraps (TURN 2 / 20)",
+   "T3: turn-label wraps (TURN 3 / 20)",
+   "T4: turn-label wraps (TURN 4 / 20)",
+   "T5: turn-label wraps (TURN 5 / 20)",
+   "T6: turn-label wraps (TURN 6 / 20)",
+   "T7: turn-label wraps (TURN 7 / 20)",
+   "T8: turn-label wraps (TURN 8 / 20)",
+   "T9: turn-label wraps (TURN 9 / 20)",
+   "results table cells off-screen: Player | Died | You (you) | \u2014 | Nova | 9"
+  ]
+ },
+ {
+  "tag": "m4-emberpit-1280x720",
+  "turns": 8,
+  "secs": 52,
+  "state": null,
+  "result": "SHARED WIN\n\nYou, Nova \u00b7 Ember Pit \u00b7 9 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tGravitas\t0\t125\t131\t1\t2\t8\nNova\tPhantom\t0\t86\t185\t0\t4\t8\nJuno\tMagmaw\t0\t127\t125\t1\t4\t7\nKilo\tWarden\t0\t100\t135\t0\t3\t7\nREMATCH\nLOBBY\nMENU",
+  "errors": [],
+  "issues": []
+ },
+ {
+  "tag": "m5-skylinegrid-390x844",
+  "turns": 9,
+  "secs": 45,
+  "state": null,
+  "result": "DEFEAT\n\nNova \u00b7 Skyline Grid \u00b7 10 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tBulwark\t0\t0\t165\t0\t2\t9\nNova\tVolt\t130\t165\t0\t1\t5\t\u2014\nREMATCH\nLOBBY\nMENU",
+  "errors": [],
+  "issues": [
+   "T1: turn-label wraps (TURN 1 / 20)",
+   "T2: turn-label wraps (TURN 2 / 20)",
+   "T3: turn-label wraps (TURN 3 / 20)",
+   "T4: turn-label wraps (TURN 4 / 20)",
+   "T5: turn-label wraps (TURN 5 / 20)",
+   "T6: turn-label wraps (TURN 6 / 20)",
+   "T7: turn-label wraps (TURN 7 / 20)",
+   "T8: turn-label wraps (TURN 8 / 20)",
+   "T9: turn-label wraps (TURN 9 / 20)",
+   "results table cells off-screen: Player | Died | You (you) | 9 | Nova | \u2014"
+  ]
+ }
+]

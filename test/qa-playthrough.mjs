@@ -76,6 +76,22 @@ if (process.env.QA_SET === '9') MATCHES.splice(0, MATCHES.length,
   { vp: [1280, 720], me: 'phantom', ai: ['magmaw'], map: 'canopyruins', mode: 'ffa' },
   { vp: [390, 844], me: 'volt', ai: ['bulwark', 'warden', 'gravitas', 'ricochet'], map: 'magmaworks', mode: 'ffa' },
 );
+// QA_SET=10: Temple Crossing and Frozen Keel duels plus a 2-bot Skyline Grid on a phone; Nimbus Teams and a 4-bot Ember Pit on desktop.
+if (process.env.QA_SET === '10') MATCHES.splice(0, MATCHES.length,
+  { vp: [390, 844], me: 'magmaw', ai: ['warden', 'ricochet'], map: 'templecrossing', mode: 'ffa' },
+  { vp: [1280, 720], me: 'skyla', ai: ['bulwark', 'volt', 'gravitas'], map: 'nimbus', mode: 'teams' },
+  { vp: [390, 844], me: 'ricochet', ai: ['skyla'], map: 'frozenkeel', mode: 'ffa' },
+  { vp: [1280, 720], me: 'gravitas', ai: ['phantom', 'magmaw', 'warden'], map: 'emberpit', mode: 'ffa' },
+  { vp: [390, 844], me: 'bulwark', ai: ['volt'], map: 'skylinegrid', mode: 'ffa' },
+);
+// Fail fast on a set that asks for more bots than its map allows (the lobby disables that map button,
+// and the click would otherwise time out after 30 s with no useful message).
+import { MAPS } from '../src/core/maps.js';
+for (const M of MATCHES) {
+  const n = 1 + M.ai.length, cap = MAPS[M.map] && MAPS[M.map].maxPlayers;
+  if (!cap) throw new Error(`qa-playthrough: unknown map '${M.map}'`);
+  if (n > cap) throw new Error(`qa-playthrough: ${M.map} allows ${cap} players, set asks for ${n} (${M.me} + ${M.ai.join(', ')})`);
+}
 let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
 const report = [];
