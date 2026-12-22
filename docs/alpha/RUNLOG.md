@@ -6832,3 +6832,12 @@ self-eliminations) both skew these numbers.
 - **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** any one of H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-23 — builder run (producer)
+- **Main:** 7711cc1 (run log #295, docs only). Re-ran locally: `npm install` ok, determinism 6 (50 s), rules, spawns: all pass.
+  CI on #295's branch was green. CI runs the full gate set on this PR.
+- **Backlog:** still no startable task. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, and QA-1 (P0) is already
+  implemented in PR #16, which waits on H-05. No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1+ stays parked.
+- **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments since October.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** any one of H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
