@@ -6812,3 +6812,14 @@ self-eliminations) both skew these numbers.
   **Tests added:** `test/status-tick-win.mjs` (report mode; `STRICT=1` exits 1) and playthrough set 9.
 - **P0 still open on main:** QA-1 online desync (net-parity 14/30). The fix waits on Ganesh's call on PR #16 (H-05).
   No CI gate is red on main, and there is no new crash or desync class.
+
+## 2026-12-22b — builder run (producer)
+- **Main:** 57b4c2e (QA nightly #293: docs, QA-56 task file, playthrough set 9, new non-gate tests
+  `test/status-tick-win.mjs` and a `test/qa-playthrough.mjs` set; no `src/`, `server/`, `scripts/ci/` or gate-test change).
+  Re-ran locally: `npm install` ok, determinism 6 (37 s), rules 1 s, spawns 0 s: all pass. CI runs the full gate set on this PR.
+- **Backlog:** still no startable task. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, and QA-1 (P0) waits on
+  PR #16 (H-05). No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1/M2 work (incl. new QA-56) stays parked.
+- **PR #16:** still 5793bba with `hold`, GitHub reports it mergeable (`clean`). **PR #8:** still 331c25f with `hold`,
+  needs `human-approved`. No new comments or reviews on either.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** any one of these unblocks the pipeline: H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
