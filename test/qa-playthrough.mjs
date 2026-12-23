@@ -84,6 +84,15 @@ if (process.env.QA_SET === '10') MATCHES.splice(0, MATCHES.length,
   { vp: [1280, 720], me: 'gravitas', ai: ['phantom', 'magmaw', 'warden'], map: 'emberpit', mode: 'ffa' },
   { vp: [390, 844], me: 'bulwark', ai: ['volt'], map: 'skylinegrid', mode: 'ffa' },
 );
+// QA_SET=11: Neon Alley 3-bot and Cloud Steps duel on a phone, Magmaworks 6-bot Teams on a phone;
+// Canopy Ruins 4-bot FFA and a Glacier Fort duel on desktop.
+if (process.env.QA_SET === '11') MATCHES.splice(0, MATCHES.length,
+  { vp: [390, 844], me: 'gravitas', ai: ['volt', 'bulwark'], map: 'neonalley', mode: 'ffa' },
+  { vp: [1280, 720], me: 'volt', ai: ['phantom', 'warden', 'skyla'], map: 'canopyruins', mode: 'ffa' },
+  { vp: [390, 844], me: 'warden', ai: ['bulwark', 'ricochet', 'magmaw', 'skyla', 'phantom'], map: 'magmaworks', mode: 'teams' },
+  { vp: [1280, 720], me: 'skyla', ai: ['magmaw'], map: 'glacierfort', mode: 'ffa' },
+  { vp: [390, 844], me: 'phantom', ai: ['ricochet'], map: 'cloudsteps', mode: 'ffa' },
+);
 // Fail fast on a set that asks for more bots than its map allows (the lobby disables that map button,
 // and the click would otherwise time out after 30 s with no useful message).
 import { MAPS } from '../src/core/maps.js';
