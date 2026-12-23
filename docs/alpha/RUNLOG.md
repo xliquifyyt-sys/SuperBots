@@ -6953,3 +6953,80 @@ self-eliminations) both skew these numbers.
 - **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** any one of H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-24 (night) — nightly QA (qa)
+- **Main:** 5085124 (run log 2026-12-24, #300). Since the 12-23 nightly (7ebe446) the only changes are run logs and
+  playthrough set 10 (#297–#300). Nothing in `src/`, `server/` or `scripts/ci/` changed. Balance and headless give the
+  same numbers as last night.
+- **Suites** (2 cores, run one after another; the UI playthrough ran alongside determinism and stress, so those wall
+  times are high). `CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`, because the prompt's
+  `chromium-*/chrome-linux/chrome` still matches nothing (QA-52):
+
+| Suite | Result | Wall |
+|---|---|---|
+| determinism 12 | pass | 171 s |
+| rules | pass | 1 s |
+| spawns | pass | 0 s |
+| stress 250 | pass (0 errors, 0 no-winner, 0 sudden death, avg 10.5 turns) | 1015 s |
+| bughunt 5 | pass — NO ISSUES FOUND | 233 s |
+| features | pass (no specials, power-ups or events missing) | 404 s |
+| headless 60 | pass (0 errors, 4 draws) | 168 s |
+| balance 4 | pass (report) | 185 s |
+| balance-gate 2 | pass | 100 s |
+| online | pass | 49 s |
+| online-browser | pass | 94 s |
+| online-maps | pass | 3 s |
+| online-settings-layout | pass | 7 s |
+| browser (static :8123) | pass | 46 s |
+| mapid | pass | 1 s |
+| online-8p (not in CI) | **FAIL**: the 4 clients agree with each other but leave the server's digest from turn 4 (Nimbus, 11 turns). This is QA-1, which the random AI roster hit tonight; last night it missed | 53 s |
+| net-parity (not in CI) | **FAIL**, 14/30 desync, unchanged (QA-1) | 37 s |
+| backdrop-seam / floor-edge (not in CI) | **FAIL**, already filed (QA-55, QA-54) | 20 / 0 s |
+| lobby-maplist / callout-fit / label-tag-overlap / nameplate-edge / callout-nameplate / label-stack (not in CI) | **FAIL**, already filed (QA-12, 19, 21, 22, 26, 29) | 1 s each |
+| screen-overflow / fx-occlusion (not in CI) | **FAIL**, already filed (QA-30, QA-20) | 4 / 2 s |
+| help-text / buff-duration / overheal-decay / sd-mines / gale-powerup / repair-overheal / magmaw-lava / powerup-desc / static-field-linger (not in CI) | **FAIL**, already filed (QA-35…45) | 0 s each |
+| turn-count / aim-readout-overlap / plan-bar-fit / playback-framing / preview-fidelity (not in CI) | **FAIL**, already filed (QA-8, 31, 32, 34, 46) | 1–31 s |
+| roster-dead-row (not in CI) | **FAIL**, already filed (QA-51) | 0 s |
+| dead-killer-credit (not in CI) | **FAIL**, already filed (QA-47; 15 KOs missing from killer stats) | 129 s |
+| wrap-bounds (not in CI) | **FAIL**, already filed (QA-50; 2 living bots outside [0, width]) | 453 s |
+| terrain-embed / rotate-midmatch / quit-requeue / playback-speed / pause-freeze / overkill-stats / hp-bounds / rematch-record (not in CI) | pass | 21–183 s |
+| ai-selfkill / team-win-credit / ringout-credit / teams-wipe (not in CI, report mode) | exit 0. They report QA-3 (58/280 = 20.7%), QA-28, QA-27 and QA-49 without failing | 112–257 s |
+| status-tick-win (not in CI, report mode) | exit 0. It reports QA-56 as before: of 42 FFA matches, 5 were shared wins, 1 named no winner, and in 1 an uncredited bot outlived the credited one | 97 s |
+
+  `test/` still has no perf, swarm or ai-usage tests. Every CI gate run tonight is green on main.
+- **1v1 balance** (`node test/balance.mjs 4`, 224 duels, avg 7.5 turns). The numbers are the same as on 12-19 to 12-23:
+
+| Bot | Win % | Avg dmg |
+|---|---|---|
+| bulwark | 59% | 96 |
+| magmaw | 43% | 68 |
+| volt | 55% | 115 |
+| warden | 61% | 96 |
+| skyla | 14% | 53 |
+| phantom | 16% | 36 |
+| ricochet | 54% | 90 |
+| gravitas | 50% | 68 |
+
+  Skyla (14%) and Phantom (16%) are still far below the rest. In headless 60 FFA, Skyla won 0 of 35 games and Phantom 6 of 39.
+- **UI playthroughs** (new set 11, `QA_SET=11 node test/qa-playthrough.mjs`, about 210 s in all). Six JPEGs and
+  `report.json` are in `docs/alpha/qa/2026-12-24/`. Matches:
+  - Gravitas v Volt+Bulwark on Neon Alley, 390x844: DEFEAT, Nova (Volt) won at 57 HP. You died T5.
+  - Volt in a 4-bot FFA on Canopy Ruins, 1280x720: VICTORY at 76 HP. The other three all died T4–T5.
+  - Warden in a 6-bot Teams game on Magma Works, 390x844: DEFEAT, Orange team (Bulwark untouched at 140, Phantom 43).
+  - Skyla v Magmaw on Glacier Fortress, 1280x720: DEFEAT on T1. Skyla took 35 damage from 130 HP and died, so she fell
+    or was knocked out; Nova shows 0 KOs (QA-27). The results say "2 turns" (QA-8).
+  - Phantom v Ricochet on Cloud Steps, 390x844: VICTORY at 60 HP.
+
+  All five reached the results screen. There were no page errors and no non-finite or off-map bots. Everything the
+  screenshots show is already filed:
+  - QA-5 and QA-4: the turn label wraps and the results columns are off-screen in all 3 portrait matches (`m3-…-result`
+    has lost the Player column).
+  - QA-15: the portrait camera is mostly volcano and sky on Magma Works (`m3-…-resolve-T2`).
+  - QA-29/26: in the 6-bot phone match the Ozzy, Mira and Nova nameplates sit on top of each other (`m3-…-resolve-T2`).
+    On Canopy Ruins T2 the Nova and You nameplates overlap and two callouts print as "AMPp" (`m2-…-resolve-T2`).
+  - QA-33: "ELIMINATED · SPECTATING" wraps to three lines with the dot alone in the middle (`m1-…-plan-T5`).
+  - QA-9: SKIP is near-invisible on the bright Cloud Steps sky (`m5-…-resolve-T2`). QA-13: "You (you)".
+- **Filed:** no new bug tonight. **Test tool:** `test/qa-playthrough.mjs` gains set 11 (additions only).
+- **P0 still open on main:** QA-1 online desync. Tonight it showed up in a real 4-client online match (online-8p),
+  not only in net-parity. The fix waits on Ganesh's call on PR #16 (H-05). No CI gate is red on main, and there is no
+  new crash or desync class.
