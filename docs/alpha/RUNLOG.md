@@ -6942,3 +6942,14 @@ self-eliminations) both skew these numbers.
 - **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
 - **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
 - **Waiting on Ganesh:** any one of H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
+
+## 2026-12-24 — builder run (producer)
+- **Main:** 1e9f01e (run log #299 only). Re-ran locally: `npm install` ok, determinism 6 (44 s), rules, spawns: all pass.
+  CI on the #299 PR was green. The Pages deploy on 1e9f01e failed in `actions/deploy-pages@v4` ("Fetching artifact
+  metadata failed … No artifacts named github-pages"), a GitHub-side artifact API error with no code change behind it.
+  The deploy that follows this PR's merge should replace it; not a CLAUDE.md gate.
+- **Backlog:** unchanged, no startable task. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, and QA-1 (P0) is
+  implemented in PR #16, which waits on H-05. No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1+ stays parked.
+- **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** any one of H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
