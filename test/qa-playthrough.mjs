@@ -93,6 +93,14 @@ if (process.env.QA_SET === '11') MATCHES.splice(0, MATCHES.length,
   { vp: [1280, 720], me: 'skyla', ai: ['magmaw'], map: 'glacierfort', mode: 'ffa' },
   { vp: [390, 844], me: 'phantom', ai: ['ricochet'], map: 'cloudsteps', mode: 'ffa' },
 );
+// QA_SET=12: pairings no earlier set used (Magmaw on Emberpit/Frozen Keel, Bulwark on Templecrossing, Ricochet on Skyline).
+if (process.env.QA_SET === '12') MATCHES.splice(0, MATCHES.length,
+  { vp: [1280, 720], me: 'magmaw', ai: ['volt', 'gravitas'], map: 'emberpit', mode: 'ffa' },
+  { vp: [390, 844], me: 'bulwark', ai: ['warden'], map: 'templecrossing', mode: 'ffa' },
+  { vp: [1280, 720], me: 'ricochet', ai: ['magmaw', 'skyla', 'warden', 'bulwark', 'volt'], map: 'skylinegrid', mode: 'teams' },
+  { vp: [390, 844], me: 'warden', ai: ['phantom', 'gravitas', 'skyla'], map: 'glacierfort', mode: 'ffa' },
+  { vp: [1280, 720], me: 'gravitas', ai: ['ricochet'], map: 'frozenkeel', mode: 'ffa' },
+);
 // Fail fast on a set that asks for more bots than its map allows (the lobby disables that map button,
 // and the click would otherwise time out after 30 s with no useful message).
 import { MAPS } from '../src/core/maps.js';
