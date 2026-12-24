@@ -7030,3 +7030,13 @@ self-eliminations) both skew these numbers.
 - **P0 still open on main:** QA-1 online desync. Tonight it showed up in a real 4-client online match (online-8p),
   not only in net-parity. The fix waits on Ganesh's call on PR #16 (H-05). No CI gate is red on main, and there is no
   new crash or desync class.
+
+## 2026-12-24b — builder run (producer)
+- **Main:** 9c7891d (QA nightly #301). Re-ran locally: `npm install` ok, determinism 6 (79 s), rules, spawns: all pass.
+  The Pages deploy on 9c7891d succeeded, so the 1e9f01e artifact-API failure did not recur.
+- **Backlog:** unchanged, no startable task. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, and QA-1 (P0) is
+  implemented in PR #16, which waits on H-05. No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1+ stays parked.
+- **PR #16:** still 5793bba with `hold`; GitHub reports it mergeable (clean). **PR #8:** still 331c25f with `hold`,
+  needs `human-approved`. No new comments on either.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** any one of H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
