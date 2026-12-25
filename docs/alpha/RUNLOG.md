@@ -7226,7 +7226,7 @@ self-eliminations) both skew these numbers.
   All five reached the results screen. There were no page errors and no non-finite or off-map bots. Everything the
   screenshots show is already filed:
   - QA-5 and QA-4: the turn label wraps on every turn and the results Player column is off-screen in all three
-    portrait matches (`m3-…-plan-T5` shows "TURN 6 / / 20").
+    portrait matches (`m3-…-plan-T5` shows "TURN 6 /" with "20" on a second line).
   - QA-24: the Nimbus match shows a red "SHARED WIN" headline to a player who died on T1 (`m1-…-result`).
   - QA-33: "ELIMINATED ·" / "SPECTATING" wraps with the dot left at the end of line one (`m4-…-plan-T5`).
   - QA-23: Kilo's nameplate and HP chip draw through the Juno and Kilo rows of the results table (`m4-…-result`).
