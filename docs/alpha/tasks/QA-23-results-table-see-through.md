@@ -45,3 +45,5 @@ Related: QA-4 (the same table is cut off at phone width; fix together).
 - 2026-11-06 nightly QA (set 3): same class seen on dark maps too — world sprites draw over the results UI, not just
   the table: a health crate over the "DEFEAT" title (`docs/alpha/qa/2026-11-06/m5-magmaworks-1280x720-result.png`)
   and Juno's "130" nameplate showing through the REMATCH button (`m3-glacierfort-1280x720-result.png`).
+- 2026-12-26 nightly QA (set 13): seen again on Cloud Steps at 1280x720 — the survivor's nameplate and HP chip draw
+  through the results table rows (`docs/alpha/qa/2026-12-26/m4-cloudsteps-1280x720-result.jpg`).

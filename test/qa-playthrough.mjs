@@ -101,6 +101,14 @@ if (process.env.QA_SET === '12') MATCHES.splice(0, MATCHES.length,
   { vp: [390, 844], me: 'warden', ai: ['phantom', 'gravitas', 'skyla'], map: 'glacierfort', mode: 'ffa' },
   { vp: [1280, 720], me: 'gravitas', ai: ['ricochet'], map: 'frozenkeel', mode: 'ffa' },
 );
+// QA_SET=13: Phantom on Nimbus and Neon Alley Teams, Volt on Frozen Keel, Skyla on Cloud Steps, Bulwark on Canopy Ruins.
+if (process.env.QA_SET === '13') MATCHES.splice(0, MATCHES.length,
+  { vp: [390, 844], me: 'phantom', ai: ['gravitas', 'bulwark'], map: 'nimbus', mode: 'ffa' },
+  { vp: [1280, 720], me: 'volt', ai: ['skyla'], map: 'frozenkeel', mode: 'ffa' },
+  { vp: [390, 844], me: 'ricochet', ai: ['warden', 'magmaw', 'phantom'], map: 'neonalley', mode: 'teams' },
+  { vp: [1280, 720], me: 'skyla', ai: ['volt', 'magmaw', 'gravitas'], map: 'cloudsteps', mode: 'ffa' },
+  { vp: [390, 844], me: 'bulwark', ai: ['ricochet'], map: 'canopyruins', mode: 'ffa' },
+);
 // Fail fast on a set that asks for more bots than its map allows (the lobby disables that map button,
 // and the click would otherwise time out after 30 s with no useful message).
 import { MAPS } from '../src/core/maps.js';
