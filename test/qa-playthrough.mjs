@@ -109,6 +109,15 @@ if (process.env.QA_SET === '13') MATCHES.splice(0, MATCHES.length,
   { vp: [1280, 720], me: 'skyla', ai: ['volt', 'magmaw', 'gravitas'], map: 'cloudsteps', mode: 'ffa' },
   { vp: [390, 844], me: 'bulwark', ai: ['ricochet'], map: 'canopyruins', mode: 'ffa' },
 );
+// QA_SET=14: Magmaw on Skyline Grid and Volt on Ember Pit (phone), Phantom on Glacier Fort and Warden on Nimbus
+// (desktop), Gravitas in a 4-bot Temple Crossing Teams game on a phone.
+if (process.env.QA_SET === '14') MATCHES.splice(0, MATCHES.length,
+  { vp: [390, 844], me: 'magmaw', ai: ['skyla'], map: 'skylinegrid', mode: 'ffa' },
+  { vp: [1280, 720], me: 'phantom', ai: ['volt', 'warden'], map: 'glacierfort', mode: 'ffa' },
+  { vp: [390, 844], me: 'gravitas', ai: ['magmaw', 'ricochet', 'volt'], map: 'templecrossing', mode: 'teams' },
+  { vp: [1280, 720], me: 'warden', ai: ['bulwark'], map: 'nimbus', mode: 'ffa' },
+  { vp: [390, 844], me: 'volt', ai: ['phantom', 'gravitas', 'skyla'], map: 'emberpit', mode: 'ffa' },
+);
 // Fail fast on a set that asks for more bots than its map allows (the lobby disables that map button,
 // and the click would otherwise time out after 30 s with no useful message).
 import { MAPS } from '../src/core/maps.js';
