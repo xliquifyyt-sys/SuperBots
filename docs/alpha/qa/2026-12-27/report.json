@@ -1,0 +1,72 @@
+[
+  {
+    "tag": "m1-skylinegrid-390x844",
+    "turns": 7,
+    "secs": 38,
+    "state": null,
+    "result": "VICTORY\n\nYou · Skyline Grid · 8 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tMagmaw\t4\t0\t136\t0\t2\t—\nNova\tSkyla\t0\t36\t90\t0\t3\t7\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T2: turn-label wraps (TURN 2 / 20)",
+      "T3: turn-label wraps (TURN 3 / 20)",
+      "T4: turn-label wraps (TURN 4 / 20)",
+      "T5: turn-label wraps (TURN 5 / 20)",
+      "T6: turn-label wraps (TURN 6 / 20)",
+      "T7: turn-label wraps (TURN 7 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | — | Nova | 7"
+    ]
+  },
+  {
+    "tag": "m2-glacierfort-1280x720",
+    "turns": 4,
+    "secs": 35,
+    "state": null,
+    "result": "DEFEAT\n\nNova · Glacier Fortress · 6 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tPhantom\t0\t0\t110\t0\t1\t2\nNova\tVolt\t110\t88\t20\t0\t3\t—\nJuno\tWarden\t0\t70\t48\t0\t2\t5\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  },
+  {
+    "tag": "m3-templecrossing-390x844",
+    "turns": 4,
+    "secs": 27,
+    "state": null,
+    "result": "DEFEAT\n\nOrange team · Temple Crossing · 5 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tGravitas\t0\t0\t35\t0\t0\t1\nNova\tMagmaw\t40\t95\t100\t1\t2\t—\nJuno\tRicochet\t0\t115\t120\t0\t3\t4\nKilo\tVolt\t115\t40\t15\t0\t3\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | 1 | Nova | —"
+    ]
+  },
+  {
+    "tag": "m4-nimbus-1280x720",
+    "turns": 5,
+    "secs": 30,
+    "state": null,
+    "result": "DEFEAT\n\nNova · Nimbus Reach · 6 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tWarden\t0\t0\t165\t0\t1\t5\nNova\tBulwark\t140\t140\t0\t1\t2\t—\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": []
+  },
+  {
+    "tag": "m5-emberpit-390x844",
+    "turns": 11,
+    "secs": 59,
+    "state": null,
+    "result": "DEFEAT\n\nJuno · Ember Pit · 12 turns\n\nPlayer\tBot\tHP\tDealt\tTaken\tKOs\tSpecials\tDied\nYou (you)\tVolt\t0\t50\t149\t0\t3\t11\nNova\tPhantom\t0\t84\t95\t0\t4\t7\nJuno\tGravitas\t70\t100\t60\t1\t3\t—\nKilo\tSkyla\t0\t0\t140\t0\t1\t2\nREMATCH\nLOBBY\nMENU",
+    "errors": [],
+    "issues": [
+      "T1: turn-label wraps (TURN 1 / 20)",
+      "T2: turn-label wraps (TURN 2 / 20)",
+      "T3: turn-label wraps (TURN 3 / 20)",
+      "T4: turn-label wraps (TURN 4 / 20)",
+      "T5: turn-label wraps (TURN 5 / 20)",
+      "T6: turn-label wraps (TURN 6 / 20)",
+      "T7: turn-label wraps (TURN 7 / 20)",
+      "T8: turn-label wraps (TURN 8 / 20)",
+      "T9: turn-label wraps (TURN 9 / 20)",
+      "T10: turn-label wraps (TURN 10 / 20)",
+      "T11: turn-label wraps (TURN 11 / 20)",
+      "results table cells off-screen: Player | Died | You (you) | 11 | Nova | 7"
+    ]
+  }
+]
