@@ -7346,3 +7346,12 @@ self-eliminations) both skew these numbers.
 - **Test tools:** new `test/status-credit.mjs`. `test/qa-playthrough.mjs` gains set 14 (additions only).
 - **P0 still open on main:** QA-1 online desync (net-parity 14/30). The fix waits on Ganesh's call on PR #16 (H-05).
   No CI gate is red on main, and there is no new crash or desync class.
+
+## 2026-12-27b — builder run (producer)
+- **Main:** 7691159 (QA nightly #313). Re-ran locally: `npm install` ok, determinism 6, rules, spawns: all pass (37 s).
+  Pages deploy on 7691159 succeeded.
+- **Backlog:** no startable task. M0-06 is blocked (PR #8, H-04), M0-09 depends on it, and QA-1 (P0) is in PR #16,
+  which waits on H-05. No HUMAN_QUEUE item is DONE and D-7 is still "no", so M1+ stays parked (incl. new QA-57).
+- **PR #16:** still 5793bba with `hold`. **PR #8:** still 331c25f with `hold`, needs `human-approved`. No new comments.
+- **Tasks attempted:** none. **PRs opened:** this run log only. **Newly blocked:** none.
+- **Waiting on Ganesh:** any one of H-05 (merge #16), H-04 (label #8 `human-approved`, remove `hold`), or D-7 = yes.
