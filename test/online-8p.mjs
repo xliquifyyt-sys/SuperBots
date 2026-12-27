@@ -69,6 +69,8 @@ host.send({ t: 'lobby.start' });
 for (const c of clients) await c.waitFor((m) => m.t === 'match');
 check(host.mirror.match.world.bots.length === 8, '8 bots in the match');
 check(new Set(clients.map((c) => c.mirror.yourBotId)).size === 4, 'each client is seated on its own bot');
+// The server picks the room seed at random (server/hub.js randomInt), so print it and the AI bots: a failure must be reproducible (QA-58).
+console.log(`room seed ${host.mirror.match.seed} bots ${host.mirror.match.world.bots.map((b) => b.botId + (b.isAI ? '(AI)' : '')).join(',')}`);
 
 // Scripted actions: each client cycles missile / s1 / s2 / jump with varied aims.
 const acts = ['missile', 's1', 'missile', 's2', 'jump'];

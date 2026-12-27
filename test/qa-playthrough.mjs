@@ -118,6 +118,15 @@ if (process.env.QA_SET === '14') MATCHES.splice(0, MATCHES.length,
   { vp: [1280, 720], me: 'warden', ai: ['bulwark'], map: 'nimbus', mode: 'ffa' },
   { vp: [390, 844], me: 'volt', ai: ['phantom', 'gravitas', 'skyla'], map: 'emberpit', mode: 'ffa' },
 );
+// QA_SET=15: an 8-bot Magmaworks FFA and a Cloud Steps Teams game on desktop, Magmaw on Neon Alley (desktop),
+// Skyla on Canopy Ruins and Phantom on Frozen Keel (phone).
+if (process.env.QA_SET === '15') MATCHES.splice(0, MATCHES.length,
+  { vp: [1280, 720], me: 'bulwark', ai: ['volt', 'magmaw', 'warden', 'skyla', 'phantom', 'ricochet', 'gravitas'], map: 'magmaworks', mode: 'ffa' },
+  { vp: [390, 844], me: 'skyla', ai: ['warden'], map: 'canopyruins', mode: 'ffa' },
+  { vp: [1280, 720], me: 'ricochet', ai: ['bulwark', 'gravitas', 'volt'], map: 'cloudsteps', mode: 'teams' },
+  { vp: [390, 844], me: 'phantom', ai: ['volt', 'gravitas'], map: 'frozenkeel', mode: 'ffa' },
+  { vp: [1280, 720], me: 'magmaw', ai: ['phantom'], map: 'neonalley', mode: 'ffa' },
+);
 // Fail fast on a set that asks for more bots than its map allows (the lobby disables that map button,
 // and the click would otherwise time out after 30 s with no useful message).
 import { MAPS } from '../src/core/maps.js';
