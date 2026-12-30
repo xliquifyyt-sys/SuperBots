@@ -48,3 +48,7 @@ Actual: the result depends on which AI bots the server happens to pick.
 
 ## Log
 - 2026-12-28 (qa): filed. Added a `room seed … bots …` line to `test/online-8p.mjs` (addition only).
+- 2026-12-31 (qa): failed tonight, and this time the seed line caught it: `room seed 716936682 bots
+  volt,magmaw,ricochet,gravitas,bulwark(AI),phantom(AI),magmaw(AI),gravitas(AI)` on Nimbus. All four clients
+  left the server's digest at turn 4, then ended on the same digest as each other. An AI Phantom was seated, which fits
+  QA-1. Last night's run (no AI Phantom) passed.

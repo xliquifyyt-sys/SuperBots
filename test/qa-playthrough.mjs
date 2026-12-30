@@ -145,6 +145,15 @@ if (process.env.QA_SET === '17') MATCHES.splice(0, MATCHES.length,
   { vp: [390, 844], me: 'bulwark', ai: ['phantom', 'magmaw', 'ricochet'], map: 'cloudsteps', mode: 'teams' },
   { vp: [1280, 720], me: 'skyla', ai: ['phantom'], map: 'magmaworks', mode: 'ffa' },
 );
+// QA_SET=18: Volt on Frozen Keel and Ricochet on Ember Pit (desktop), Skyla on Nimbus and Warden on Neon Alley
+// (phone), plus a 6-bot Phantom Teams game on Temple Crossing (desktop).
+if (process.env.QA_SET === '18') MATCHES.splice(0, MATCHES.length,
+  { vp: [1280, 720], me: 'volt', ai: ['gravitas'], map: 'frozenkeel', mode: 'ffa' },
+  { vp: [390, 844], me: 'skyla', ai: ['magmaw', 'bulwark'], map: 'nimbus', mode: 'ffa' },
+  { vp: [1280, 720], me: 'ricochet', ai: ['warden', 'phantom', 'volt'], map: 'emberpit', mode: 'ffa' },
+  { vp: [390, 844], me: 'warden', ai: ['skyla'], map: 'neonalley', mode: 'ffa' },
+  { vp: [1280, 720], me: 'phantom', ai: ['bulwark', 'gravitas', 'magmaw', 'ricochet', 'skyla'], map: 'templecrossing', mode: 'teams' },
+);
 // Fail fast on a set that asks for more bots than its map allows (the lobby disables that map button,
 // and the click would otherwise time out after 30 s with no useful message).
 import { MAPS } from '../src/core/maps.js';
