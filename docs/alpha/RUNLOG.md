@@ -7776,3 +7776,11 @@ self-eliminations) both skew these numbers.
 - **Test tools:** `test/qa-playthrough.mjs` gains set 18 (addition only).
 - **P0 still open on main:** QA-1 online desync (net-parity 14/30, and online-8p tonight). The fix waits on Ganesh's
   call on PR #16 (H-05). No CI gate is red on main, and there is no new crash or desync class.
+
+## 2026-12-31b builder run (main ed3783e)
+- **Gates on main:** determinism 6 (37 s), rules (0 s), spawns (0 s), online (50 s) all exit 0. Main is green.
+- **Picked:** nothing. M0 is still the earliest open milestone. QA-1's fix sits on held PR #16 (H-05). M0-09 depends on
+  M0-06, which is blocked on held PR #8 (H-04). D-7 is still "no", so M1 work stays parked.
+- **Checked:** PR #16 (head 5793bba) and PR #8 (head 331c25f) are still open with `hold`. No new comments or labels.
+- **PRs opened:** this run log only. **Blocked:** no new blocks.
+- **Needs Ganesh:** H-05 (merge PR #16, the P0 online desync fix), H-04 (approve PR #8's one-line test change), or set D-7 to "yes".
