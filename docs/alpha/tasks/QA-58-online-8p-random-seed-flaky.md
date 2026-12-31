@@ -52,3 +52,6 @@ Actual: the result depends on which AI bots the server happens to pick.
   volt,magmaw,ricochet,gravitas,bulwark(AI),phantom(AI),magmaw(AI),gravitas(AI)` on Nimbus. All four clients
   left the server's digest at turn 4, then ended on the same digest as each other. An AI Phantom was seated, which fits
   QA-1. Last night's run (no AI Phantom) passed.
+- 2027-01-01 (qa): failed again: `room seed 238944468 bots volt,magmaw,ricochet,gravitas,skyla(AI),phantom(AI),volt(AI),bulwark(AI)`
+  on Nimbus, 14 turns, 43 s. All four clients left the server digest at turn 4 (bot 7's HP: client 110, server 140),
+  then ended on the same digest as each other. An AI Phantom was seated again, which fits QA-1.
