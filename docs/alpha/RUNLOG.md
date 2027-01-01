@@ -7912,3 +7912,84 @@ self-eliminations) both skew these numbers.
   HUMAN_QUEUE.md unchanged since 2026-12-20.
 - **PRs opened:** this run log only. **Blocked:** no new blocks.
 - **Needs Ganesh:** H-05 (merge PR #16, the P0 online desync fix), H-04 (approve PR #8's one-line test change), or set D-7 to "yes".
+
+## 2027-01-02 (night) — nightly QA (qa)
+- **Main:** 8b739ad (run log 2027-01-02, #336). Since the 01-01 nightly, only that nightly (#333) and run logs
+  (#334–#336) landed. Nothing in `src/`, `server/` or `scripts/ci/` changed, and every seeded suite matches last night.
+- **Suites** (2 cores, three queues side by side, so wall times run longer than last night).
+  `CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`, because `chromium-*/chrome-linux/chrome` still
+  matches nothing (QA-52). There are no `perf`, `swarm` or `ai-usage` tests in `test/` yet.
+
+| Suite | Result | Wall |
+|---|---|---|
+| determinism 12 | pass | 196 s |
+| rules | pass | 1 s |
+| spawns | pass | 0 s |
+| stress 250 | pass (0 errors, 0 no-winner, 0 sudden death, avg 10.5 turns) | 2080 s |
+| bughunt 5 | pass — NO ISSUES FOUND (50 eight-bot matches) | 406 s |
+| features | pass (no specials, power-ups or events missing) | 976 s |
+| headless 60 | pass (0 errors, 4 draws) | 268 s |
+| balance 4 | pass (report) | 508 s |
+| balance-gate 2 | pass | 256 s |
+| online | pass | 49 s |
+| online-browser | pass | 173 s |
+| online-maps | pass | 4 s |
+| online-settings-layout | pass | 9 s |
+| browser (static :8123) | pass | 84 s |
+| mapid | pass | 1 s |
+| online-8p (not in CI) | pass tonight: Nimbus, room seed 1294976728, 4 clients + 4 AI, 22 turns, all digests equal. Still flaky by QA-58 | 70 s |
+| net-parity (not in CI) | **FAIL**, 14/30 desync, unchanged (QA-1). First: emberpit seed 31001 after turn 2 | 51 s |
+| center-msg-contrast (not in CI) | **FAIL**, already filed (QA-60) | 137 s |
+| announce-wrap / status-credit (not in CI) | **FAIL**, already filed (QA-59, QA-57) | 6 / 153 s |
+| backdrop-seam / floor-edge (not in CI) | **FAIL**, already filed (QA-55, QA-54) | 37 / 0 s |
+| lobby-maplist / callout-fit / label-tag-overlap / nameplate-edge / callout-nameplate / label-stack (not in CI) | **FAIL**, already filed (QA-12, 19, 21, 22, 26, 29) | 2–4 s each |
+| screen-overflow / fx-occlusion (not in CI) | **FAIL**, already filed (QA-30, QA-20) | 6 / 2 s |
+| help-text / buff-duration / overheal-decay / sd-mines / gale-powerup / repair-overheal / magmaw-lava / powerup-desc / static-field-linger (not in CI) | **FAIL**, already filed (QA-35…45) | 0 s each |
+| turn-count / aim-readout-overlap / plan-bar-fit / playback-framing / preview-fidelity (not in CI) | **FAIL**, already filed (QA-8, 31, 32, 34, 46) | 3–48 s |
+| roster-dead-row (not in CI) | **FAIL**, already filed (QA-51) | 0 s |
+| dead-killer-credit (not in CI) | **FAIL**, already filed (QA-47; 15 KOs missing) | 202 s |
+| wrap-bounds (not in CI) | **FAIL**, already filed (QA-50; 2 living bots outside [0, width]) | 426 s |
+| terrain-embed / rotate-midmatch / quit-requeue / playback-speed / pause-freeze / overkill-stats / hp-bounds / rematch-record (not in CI) | pass | 25–178 s |
+| ai-selfkill / team-win-credit / ringout-credit / teams-wipe / status-tick-win (not in CI, report mode) | exit 0. They report QA-3 (58/280 = 20.7%), QA-28 (18 of 23 team wins leave out 34 teammates), QA-27, QA-49 and QA-56 as before | 132–367 s |
+
+- **1v1 balance** (`node test/balance.mjs 4`, 224 duels, avg 7.5 turns), unchanged:
+
+| Bot | Win rate | Avg dmg/game |
+|---|---|---|
+| bulwark | 59% | 96 |
+| magmaw | 43% | 68 |
+| volt | 55% | 115 |
+| warden | 61% | 96 |
+| skyla | 14% | 53 |
+| phantom | 16% | 36 |
+| ricochet | 54% | 90 |
+| gravitas | 50% | 68 |
+
+  Skyla (14%) and Phantom (16%) are still far below the band. In headless 60 FFA, Skyla won 0 of 35 and Phantom 6 of 39.
+- **UI playthroughs** (new set 20, `QA_SET=20 node test/qa-playthrough.mjs`, 302 s). Seven JPEGs and `report.json` are
+  in `docs/alpha/qa/2027-01-02/`. Matches:
+  - Phantom v Volt on Neon Alley, 390x844: DEFEAT, you died T11. Nova (Volt) won at 110 HP, credited with 105 of
+    the 125 you took (QA-3 / QA-57).
+  - Warden v Ricochet + Gravitas on Nimbus Reach, 1280x720: DEFEAT, you died T20. Nova (Ricochet) won at 80 HP with 2 KOs.
+  - Skyla in a 4-bot Teams game on Frozen Keel, 390x844: Orange team won. Only Kilo's row is highlighted, and
+    teammate Nova (Warden, died T4) is not (QA-28).
+  - Magmaw v Volt on Temple Crossing, 1280x720: VICTORY on T6 at 20 HP with 0 damage dealt. Nova (Volt) died T5 with
+    0 damage taken (self ring-out, QA-3).
+  - Gravitas v Bulwark + Skyla on Ember Pit, 390x844: VICTORY on T12 at 5 HP.
+
+  All five reached the results screen. There were no page errors and no non-finite or off-map bots. **No new bugs**
+  in the screenshots. Everything seen was already filed:
+  - QA-5 and QA-4: the turn label wraps on every turn, and the results Player/Died columns are off-screen, in all three
+    portrait matches (`m1-…-result`, `m3-…-result`).
+  - QA-13: "You (you)" in the roster and the results (all matches).
+  - QA-23: the results table is see-through; cloud platforms and birds show through the Nimbus table (`m2-…-result`).
+  - QA-9: SKIP is unreadable on the Nimbus sky (`m2-…-resolve-T6`). QA-25: square smoke puffs in the same frame.
+  - QA-6: the opponent is off-screen while you aim on a phone (Neon Alley plan T1).
+  - QA-48: the aim widget icon covers your own HP bar (`m4-…-plan-T5`, `m5-…-plan-T5`). QA-21: "READY!" sits on
+    Nova's name tag in both.
+  - QA-59: "Burning ground next turn" wraps to two lines on a phone (`m5-…-plan-T5`).
+  - QA-8: the results say 21 turns on Nimbus (you died T20), 12 on Neon Alley (died T11) and 6 on Temple Crossing.
+- **Filed:** nothing new. Appended tonight's passing online-8p seed to QA-58's log.
+- **Test tools:** `test/qa-playthrough.mjs` gains set 20 (addition only).
+- **P0 still open on main:** QA-1 online desync (net-parity 14/30). The fix waits on Ganesh's call on PR #16 (H-05).
+  No CI gate is red on main, and there is no new crash or desync class.
